@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { courses } from "@/data/courses";
-import TiltCard from "@/components/TiltCard";
+import SurfaceCard from "@/components/SurfaceCard";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { REVEAL_ANIMATION_DELAY_INCREMENT_MS } from "@/lib/constants";
 import { createPageMetadata } from "@/lib/metadata";
@@ -19,7 +19,7 @@ export default function TeachingPage() {
       <div className="mt-8 space-y-4">
         {courses.map((course, i) => (
           <RevealOnScroll key={course.name} delay={i * REVEAL_ANIMATION_DELAY_INCREMENT_MS}>
-            <TiltCard className="rounded-xl border border-black/5 dark:border-white/5 bg-surface shadow-sm transition-shadow hover:shadow-md">
+            <SurfaceCard>
               <Link
                 href={course.link}
                 className="block p-6"
@@ -29,7 +29,7 @@ export default function TeachingPage() {
                   {course.university} &middot; {course.term}
                 </p>
               </Link>
-            </TiltCard>
+            </SurfaceCard>
           </RevealOnScroll>
         ))}
       </div>

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { FaFilePdf, FaTrophy } from "react-icons/fa";
 import CollapsibleButton from "./CollapsibleSection";
 import CopyButton from "./CopyButton";
-import TiltCard from "./TiltCard";
+import SurfaceCard from "./SurfaceCard";
 import CitationDisplay from "./CitationDisplay";
 import type { Publication } from "@/data/publications";
 
@@ -23,7 +23,7 @@ export default function PublicationCard({ publication, priority = false }: Publi
     setOpenSection((prev) => (prev === section ? null : section));
 
   return (
-    <TiltCard className="rounded-xl border border-black/5 dark:border-white/5 bg-surface p-6 shadow-sm transition-shadow hover:shadow-md">
+    <SurfaceCard className="p-6">
       <div className="flex flex-col gap-6 lg:flex-row">
         <div className="shrink-0 lg:w-72">
           <Image
@@ -101,6 +101,6 @@ export default function PublicationCard({ publication, priority = false }: Publi
           )}
         </div>
       </div>
-    </TiltCard>
+    </SurfaceCard>
   );
 }

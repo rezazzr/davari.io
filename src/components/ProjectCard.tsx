@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { FaGithub, FaFileAlt } from "react-icons/fa";
 import type { Project } from "@/data/projects";
-import TiltCard from "./TiltCard";
+import SurfaceCard from "./SurfaceCard";
 
 interface ProjectCardProps {
   project: Project;
@@ -9,7 +9,7 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <TiltCard className="rounded-xl border border-black/5 dark:border-white/5 bg-surface p-6 shadow-sm transition-shadow hover:shadow-md">
+    <SurfaceCard className="p-6">
       <div className="flex flex-col gap-6 md:flex-row">
         <div className="shrink-0 md:w-48">
           <Image
@@ -56,6 +56,6 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           </div>
         </div>
       </div>
-    </TiltCard>
+    </SurfaceCard>
   );
 }
