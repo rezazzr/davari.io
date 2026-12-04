@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/posts";
 import BlogCard from "@/components/BlogCard";
 import { REVEAL_ANIMATION_DELAY_INCREMENT_MS } from "@/lib/constants";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Blog",
   description: "Reza's blog posts.",
-  alternates: { canonical: "/blog" },
-  openGraph: { title: "Blog | Reza Davari", description: "Reza's blog posts.", url: "/blog" },
-};
+  path: "/blog",
+});
 
 export default function BlogPage() {
   const posts = getAllPosts();

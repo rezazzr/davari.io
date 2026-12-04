@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useCallback, useRef, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { FaFilePdf, FaTrophy, FaCopy, FaCheck } from "react-icons/fa";
+import { FaFilePdf, FaTrophy } from "react-icons/fa";
 import CollapsibleButton from "./CollapsibleSection";
+import CopyButton from "./CopyButton";
 import TiltCard from "./TiltCard";
 import CitationDisplay from "./CitationDisplay";
 import type { Publication } from "@/data/publications";
@@ -17,33 +18,9 @@ interface PublicationCardProps {
 
 export default function PublicationCard({ publication, priority = false }: PublicationCardProps) {
   const [openSection, setOpenSection] = useState<OpenSection>(null);
-  const [copied, setCopied] = useState(false);
-  const copyTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-  useEffect(() => {
-    return () => clearTimeout(copyTimerRef.current);
-  }, []);
 
   const toggle = (section: OpenSection) =>
     setOpenSection((prev) => (prev === section ? null : section));
-
-  const copyCitation = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(publication.cite);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = publication.cite;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-    }
-    setCopied(true);
-    clearTimeout(copyTimerRef.current);
-    copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
-  }, [publication.cite]);
 
   return (
     <TiltCard className="rounded-xl border border-black/5 dark:border-white/5 bg-surface p-6 shadow-sm transition-shadow hover:shadow-md">
@@ -112,13 +89,12 @@ export default function PublicationCard({ publication, priority = false }: Publi
                   <div className="pr-20">
                     <CitationDisplay citation={publication.cite} />
                   </div>
-                  <button
-                    onClick={copyCitation}
-                    className="absolute right-4 bottom-4 inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-text-muted transition-colors hover:text-text active:scale-95"
-                    aria-label="Copy citation"
-                  >
-                    {copied ? <><FaCheck size={12} className="text-green-500" /> Copied</> : <><FaCopy size={12} /> Copy</>}
-                  </button>
+                  <CopyButton
+                    value={publication.cite}
+                    label="citation"
+                    variant="subtle"
+                    className="absolute right-4 bottom-4"
+                  />
                 </div>
               )}
             </div>

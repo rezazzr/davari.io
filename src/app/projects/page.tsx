@@ -1,15 +1,14 @@
-import type { Metadata } from "next";
 import { projects } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { REVEAL_ANIMATION_DELAY_INCREMENT_MS } from "@/lib/constants";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Projects",
   description: "Selected projects by Reza Davari.",
-  alternates: { canonical: "/projects" },
-  openGraph: { title: "Projects | Reza Davari", description: "Selected projects by Reza Davari.", url: "/projects" },
-};
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

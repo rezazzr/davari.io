@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { publications } from "@/data/publications";
 import PublicationSearch from "@/components/PublicationSearch";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Publication",
+  ogTitle: "Publications",
   description: "Reza's publications.",
-  alternates: { canonical: "/publication" },
-  openGraph: { title: "Publications | Reza Davari", description: "Reza's publications.", url: "/publication" },
-};
+  path: "/publication",
+});
 
 function extractYear(publication: (typeof publications)[0]): number {
   const yearMatch = publication.cite.match(/year\s*=\s*\{?(\d{4})\}?/);

@@ -1,7 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
+import RevealOnScroll from "./RevealOnScroll";
 
 interface BlogCardProps {
   slug: string;
@@ -13,17 +11,8 @@ interface BlogCardProps {
 }
 
 export default function BlogCard({ slug, title, date, tags, excerpt, delay = 0 }: BlogCardProps) {
-  const { ref, isVisible } = useRevealOnScroll();
-
   return (
-    <div
-      ref={ref}
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? "translateY(0)" : "translateY(16px)",
-        transition: `opacity 0.5s ease-out ${delay}ms, transform 0.5s ease-out ${delay}ms`,
-      }}
-    >
+    <RevealOnScroll delay={delay}>
       <Link
         href={`/blog/${slug}`}
         className="group block rounded-xl border border-black/5 dark:border-white/5 bg-surface p-6 transition-shadow hover:shadow-md"
@@ -57,6 +46,6 @@ export default function BlogCard({ slug, title, date, tags, excerpt, delay = 0 }
           </div>
         )}
       </Link>
-    </div>
+    </RevealOnScroll>
   );
 }

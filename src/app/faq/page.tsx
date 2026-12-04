@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
 import { qas } from "@/data/qas";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { REVEAL_ANIMATION_DELAY_INCREMENT_MS } from "@/lib/constants";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "FAQ",
   description: "Frequently asked questions.",
-  alternates: { canonical: "/faq" },
-  openGraph: { title: "FAQ | Reza Davari", description: "Frequently asked questions.", url: "/faq" },
-};
+  path: "/faq",
+});
 
 export default function FaqPage() {
   return (

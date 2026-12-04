@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/posts";
+import { courses } from "@/data/courses";
 import { siteConfig } from "@/data/site-config";
 
 export const dynamic = "force-static";
@@ -16,8 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/publication",
     "/projects",
     "/teaching",
-    "/teaching/comp335",
-    "/teaching/comp5361",
+    ...courses.map((course) => course.link),
     "/faq",
     // "/baby",
   ].map((route) => ({

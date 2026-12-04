@@ -1,16 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { courses } from "@/data/courses";
 import TiltCard from "@/components/TiltCard";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { REVEAL_ANIMATION_DELAY_INCREMENT_MS } from "@/lib/constants";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Teaching",
   description: "Courses and teaching materials.",
-  alternates: { canonical: "/teaching" },
-  openGraph: { title: "Teaching | Reza Davari", description: "Courses and teaching materials.", url: "/teaching" },
-};
+  path: "/teaching",
+});
 
 export default function TeachingPage() {
   return (
