@@ -26,8 +26,9 @@ interface ParticleNetworkProps {
 
 const CONNECTION_DISTANCE = 130;
 const PARTICLE_COUNT = 24;
+const SAMPLE_SIZE = 64;
 
-export default function ParticleNetwork({ imageSrc = "/assets/img/reza_profile.png" }: ParticleNetworkProps) {
+export default function ParticleNetwork({ imageSrc = "/assets/img/reza_profile.webp" }: ParticleNetworkProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animRef = useRef<number>(0);
   const { isDark } = useTheme();
@@ -145,31 +146,36 @@ export default function ParticleNetwork({ imageSrc = "/assets/img/reza_profile.p
 
     // Pre-allocate pair-visited bitfield (reused across frames)
     let visitedPairs: Uint8Array | null = null;
+    let isInView = true;
+    let isInitialized = false;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const animate = () => {
+    const renderFrame = (stepPhysics: boolean) => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const baseOpacity = isDarkRef.current ? 1 : 0.7;
       const connDistSq = CONNECTION_DISTANCE * CONNECTION_DISTANCE;
       const n = particles.length;
 
       // Update positions — constrain to ring band
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        const dx = p.x - cx;
-        const dy = p.y - cy;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < ringInner || dist > ringOuter) {
-          // Reflect velocity radially
-          const nx = dx / dist;
-          const ny = dy / dist;
-          const dot = p.vx * nx + p.vy * ny;
-          p.vx -= 2 * dot * nx;
-          p.vy -= 2 * dot * ny;
-          // Push back inside the ring
-          const clampedDist = Math.max(ringInner, Math.min(dist, ringOuter));
-          p.x = cx + nx * clampedDist;
-          p.y = cy + ny * clampedDist;
+      if (stepPhysics) {
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          const dx = p.x - cx;
+          const dy = p.y - cy;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < ringInner || dist > ringOuter) {
+            // Reflect velocity radially
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const dot = p.vx * nx + p.vy * ny;
+            p.vx -= 2 * dot * nx;
+            p.vy -= 2 * dot * ny;
+            // Push back inside the ring
+            const clampedDist = Math.max(ringInner, Math.min(dist, ringOuter));
+            p.x = cx + nx * clampedDist;
+            p.y = cy + ny * clampedDist;
+          }
         }
       }
 
@@ -227,8 +233,37 @@ export default function ParticleNetwork({ imageSrc = "/assets/img/reza_profile.p
         ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
         ctx.fill();
       }
+    };
 
+    const stopLoop = () => {
+      if (animRef.current) {
+        cancelAnimationFrame(animRef.current);
+        animRef.current = 0;
+      }
+    };
+
+    const animate = () => {
+      if (!isInView || document.hidden) {
+        animRef.current = 0;
+        return;
+      }
+      renderFrame(true);
       animRef.current = requestAnimationFrame(animate);
+    };
+
+    const startOrPause = () => {
+      if (!isInitialized) return;
+      if (prefersReducedMotion) {
+        renderFrame(false);
+        return;
+      }
+      if (isInView && !document.hidden) {
+        if (!animRef.current) {
+          animRef.current = requestAnimationFrame(animate);
+        }
+      } else {
+        stopLoop();
+      }
     };
 
     const loadImageAndInit = () => {
@@ -237,21 +272,23 @@ export default function ParticleNetwork({ imageSrc = "/assets/img/reza_profile.p
       img.crossOrigin = "anonymous";
       img.onload = () => {
         const offscreen = document.createElement("canvas");
-        offscreen.width = img.naturalWidth;
-        offscreen.height = img.naturalHeight;
-        imgW = img.naturalWidth;
-        imgH = img.naturalHeight;
+        offscreen.width = SAMPLE_SIZE;
+        offscreen.height = SAMPLE_SIZE;
+        imgW = SAMPLE_SIZE;
+        imgH = SAMPLE_SIZE;
         const offCtx = offscreen.getContext("2d");
         if (offCtx) {
-          offCtx.drawImage(img, 0, 0);
-          imageData = offCtx.getImageData(0, 0, imgW, imgH);
+          offCtx.drawImage(img, 0, 0, SAMPLE_SIZE, SAMPLE_SIZE);
+          imageData = offCtx.getImageData(0, 0, SAMPLE_SIZE, SAMPLE_SIZE);
         }
         createParticles();
-        animate();
+        isInitialized = true;
+        startOrPause();
       };
       img.onerror = () => {
         createParticles();
-        animate();
+        isInitialized = true;
+        startOrPause();
       };
       img.src = imageSrc;
     };
@@ -261,12 +298,27 @@ export default function ParticleNetwork({ imageSrc = "/assets/img/reza_profile.p
     const resizeObserver = new ResizeObserver(() => {
       resize();
       createParticles();
+      if (prefersReducedMotion && isInitialized) renderFrame(false);
     });
     resizeObserver.observe(canvas.parentElement!);
 
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        isInView = entry.isIntersecting;
+        startOrPause();
+      },
+      { threshold: 0 }
+    );
+    intersectionObserver.observe(canvas);
+
+    const handleVisibilityChange = () => startOrPause();
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     return () => {
-      cancelAnimationFrame(animRef.current);
+      stopLoop();
       resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [imageSrc]);
 

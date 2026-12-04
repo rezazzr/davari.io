@@ -38,6 +38,17 @@ export default function PublicationSearch({
   const lowerQuery = debouncedQuery.toLowerCase().trim();
   const isSearching = lowerQuery.length > 0;
 
+  const globalIndexByName = useMemo(() => {
+    const map = new Map<string, number>();
+    let idx = 0;
+    for (const year of sortedYears) {
+      for (const pub of publicationsByYear[year]) {
+        map.set(pub.name, idx++);
+      }
+    }
+    return map;
+  }, [sortedYears, publicationsByYear]);
+
   const filteredPubs = useMemo(
     () =>
       isSearching
@@ -105,7 +116,7 @@ export default function PublicationSearch({
                       <RevealOnScroll key={pub.name} delay={i * REVEAL_ANIMATION_DELAY_INCREMENT_MS}>
                         <PublicationCard
                           publication={pub}
-                          priority={i < 5}
+                          priority={(globalIndexByName.get(pub.name) ?? Infinity) < 3}
                         />
                       </RevealOnScroll>
                     ))}

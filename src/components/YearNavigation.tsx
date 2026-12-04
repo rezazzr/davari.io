@@ -10,32 +10,24 @@ export default function YearNavigation({ years }: YearNavigationProps) {
   const [activeYear, setActiveYear] = useState<number | null>(null);
 
   useEffect(() => {
-    const observers = years.map((year) => {
-      const element = document.getElementById(`year-${year}`);
-      if (!element) return null;
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveYear(year);
-            }
-          });
-        },
-        {
-          rootMargin: "-50px 0px -66% 0px",
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const year = Number(entry.target.id.replace("year-", ""));
+            if (!Number.isNaN(year)) setActiveYear(year);
+          }
         }
-      );
+      },
+      { rootMargin: "-50px 0px -66% 0px" }
+    );
 
-      observer.observe(element);
-      return observer;
-    });
+    for (const year of years) {
+      const element = document.getElementById(`year-${year}`);
+      if (element) observer.observe(element);
+    }
 
-    return () => {
-      observers.forEach((observer) => {
-        if (observer) observer.disconnect();
-      });
-    };
+    return () => observer.disconnect();
   }, [years]);
 
   const handleKeyDown = (e: React.KeyboardEvent, index: number) => {
