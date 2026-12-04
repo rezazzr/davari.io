@@ -18,9 +18,9 @@ export default function Sidebar() {
           priority
         />
         <div>
-          <h1 className="text-xl font-bold text-heading">
+          <p className="text-xl font-bold text-heading">
             {siteConfig.owner.name}
-          </h1>
+          </p>
           <p
             className="job-title mt-1 text-sm text-text-muted"
             dangerouslySetInnerHTML={{ __html: siteConfig.owner.job }}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "katex/dist/katex.min.css";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
 import { extractTableOfContents } from "@/lib/toc";
 import type { TocItem } from "@/lib/toc";
@@ -77,12 +78,6 @@ export default async function BlogPostPage({
 
   return (
     <article>
-      <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
-        crossOrigin="anonymous"
-      />
-
       <header className="mb-8">
         <h1 className="text-3xl font-bold">{meta.title}</h1>
         <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-text-muted">

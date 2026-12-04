@@ -117,9 +117,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
 
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.analytics.gaId}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="gtag-init" strategy="afterInteractive">
+        <Script id="gtag-init" strategy="lazyOnload">
           {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${siteConfig.analytics.gaId}');`}
         </Script>
       </body>
