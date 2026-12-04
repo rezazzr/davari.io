@@ -23,7 +23,7 @@ export const publications: Publication[] = [
   year       = {2024},
   organization = {Springer}
 }`,
-    visual: "model_breadcrumbs.png",
+    visual: "model_breadcrumbs.webp",
   },
   {
     name: "CLaC at SemEval-2024 Task 2: Faithful Clinical Trial Inference",
@@ -37,7 +37,7 @@ export const publications: Publication[] = [
   pages={1673--1677},
   year={2024}
 }`,
-    visual: "clinical_trial.png",
+    visual: "clinical_trial.webp",
   },
   {
     name: "Scalable Upcycling of Finetuned Foundation Models via Sparse Task Vectors Merging",
@@ -66,7 +66,7 @@ export const publications: Publication[] = [
   year={2023},
   organization={PMLR}
 }`,
-    visual: "prototype.png",
+    visual: "prototype.webp",
   },
   {
     name: "Reliability of CKA as a Similarity Measure in Deep Learning",
@@ -81,7 +81,7 @@ export const publications: Publication[] = [
   year={2023},
   url={https://openreview.net/forum?id=8HRvyxc606}
 }`,
-    visual: "reliability.png",
+    visual: "reliability.webp",
   },
   {
     name: "Deceiving the CKA Similarity Measure in Deep Learning",

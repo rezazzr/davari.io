@@ -12,7 +12,7 @@ export const teachingExp: TimelineItem[] = [
     <li>Comp-5361: Discrete Structures and Formal Languages</li>
     <li>Comp-335: Introduction to Theoretical Computer Science</li>
     </ul>`,
-    logoFile: "concordia.png",
+    logoFile: "concordia.webp",
   },
   {
     name: "McGill University",
@@ -20,7 +20,7 @@ export const teachingExp: TimelineItem[] = [
     date: "September 2015 - May 2016",
     job: "Teaching Assistant",
     descr: `<br><ul> <li>Math-242: Analysis 1</li> <li>Math-255: Honours Analysis 2</li> </ul>`,
-    logoFile: "mcgill.png",
+    logoFile: "mcgill.webp",
   },
   {
     name: "Dawson College",
@@ -28,7 +28,7 @@ export const teachingExp: TimelineItem[] = [
     date: "September 2011 - May 2016",
     job: "Teaching Assistant",
     descr: `<br><ul> <li>Linear Algebra</li> <li> Probability and Statistics</li> <li> Calculus 1, 2, and 3</li> </ul>`,
-    logoFile: "dawson.png",
+    logoFile: "dawson.webp",
   },
   {
     name: "Liberty Tutoring",
@@ -36,6 +36,6 @@ export const teachingExp: TimelineItem[] = [
     date: "September 2013 - May 2016",
     job: "Private Tutor",
     descr: `<br><ul> <li>Linear Algebra</li> <li> Probability and Statistics</li> <li> Calculus 1, 2, and 3</li> <li>Waves and Optics</li> <li>Mechanics</li> <li>Electricity and Magnetism</li> </ul>`,
-    logoFile: "liberty.png",
+    logoFile: "liberty.webp",
   },
 ];

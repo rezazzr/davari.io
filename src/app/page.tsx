@@ -25,7 +25,7 @@ export default function HomePage() {
           <div className="relative inline-block">
             <ParticleNetwork />
             <Image
-              src="/assets/img/reza_profile.png"
+              src="/assets/img/reza_profile.webp"
               alt={siteConfig.owner.name}
               width={320}
               height={320}

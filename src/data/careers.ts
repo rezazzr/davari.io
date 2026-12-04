@@ -12,7 +12,7 @@ export const careers: TimelineItem[] = [
     <li>Developed long-context and multimodal judge systems that ground evaluations in relevant document evidence, including agentic selection of only the pages/images actually used by product agents</li>
     <li>Shipped reusable internal judge SDK and reporting modules that convert evaluation results, telemetry, and logs into hierarchical failure analyses, root-cause insights, and actionable recommendations</li>
     </ul>`,
-    logoFile: "msft_logo.png",
+    logoFile: "msft_logo.webp",
   },
   {
     name: "Microsoft",
@@ -25,7 +25,7 @@ export const careers: TimelineItem[] = [
     <li>Implemented automatic LLM-based metric creation and metric evaluation given a target feature</li>
     <li>Observed product lift for prompt migration, reducing manual migration time</li>
     </ul>`,
-    logoFile: "msft_logo.png",
+    logoFile: "msft_logo.webp",
   },
   {
     name: "Concordia Applied AI Institute",
@@ -38,7 +38,7 @@ export const careers: TimelineItem[] = [
     <li>Implemented content highlighting to help users verify the context used by the model to reach a decision for each evaluation criterion</li>
     <li>Contributed to scoping new projects and writing NLP project proposals for new clients and feature requests</li>
     </ul>`,
-    logoFile: "concordia.png",
+    logoFile: "concordia.webp",
   },
   {
     name: "Eiffel MedTech",
@@ -51,7 +51,7 @@ export const careers: TimelineItem[] = [
     <li>Implemented fine-tuned Segment Anything Model (SAM) with manually labelled data for precise segmentation</li>
     <li>Created a Transformer-based neural network for 3D bone reconstruction from DRR and CT scan pairs. Deployed the pipeline on local servers for practical use</li>
     </ul>`,
-    logoFile: "EiffelMedTech.png",
+    logoFile: "EiffelMedTech.webp",
   },
   {
     name: "Amazon (Science)",
@@ -63,7 +63,7 @@ export const careers: TimelineItem[] = [
     <li>Applied the proposed user embedding to in-production downstream tasks and observed boost in performance</li>
     <li>The results were published in AMLC (Amazon internal Machine Learning Conference)</li>
     </ul>`,
-    logoFile: "amazon_science.png",
+    logoFile: "amazon_science.webp",
   },
   {
     name: "Ericsson",
@@ -75,7 +75,7 @@ export const careers: TimelineItem[] = [
     <li>Carried out a series of NLP tutorials on the industrial applications of large scale language models</li>
     <li>Conducted workshops on data ingestion, processing, and visualisation</li>
     </ul>`,
-    logoFile: "ericsson.png",
+    logoFile: "ericsson.webp",
   },
   {
     name: "Ubisoft Divertissements Inc.",
@@ -86,7 +86,7 @@ export const careers: TimelineItem[] = [
     <li>Implemented hierarchical span-based toxicity detection model on in-game chat data</li>
     <li>Collaborated on implementing data annotation procedures</li>
     </ul>`,
-    logoFile: "ubisoft.png",
+    logoFile: "ubisoft.webp",
   },
   {
     name: "Coveo Solutions Inc.",
@@ -100,7 +100,7 @@ export const careers: TimelineItem[] = [
     <li>Researched and implemented an extractive Question Answering system for clients with minimally labeled data</li>
     <li>Adapted Continual Learning techniques to mitigate catastrophic forgetting and reduce training costs</li>
     </ul>`,
-    logoFile: "coveo.png",
+    logoFile: "coveo.webp",
   },
   {
     name: "Coveo Solutions Inc.",
@@ -121,7 +121,7 @@ export const careers: TimelineItem[] = [
         <a href="http://rali.iro.umontreal.ca/rali/?q=en" target="_blank">RALI</a>,
         <a href="https://www.meetup.com/en-AU/MTL-NLP/events/268964000/" target="_blank">MTL-NLP</a>, etc.</li>
     </ul>`,
-    logoFile: "coveo.png",
+    logoFile: "coveo.webp",
   },
   {
     name: "Coveo Solutions Inc.",
@@ -132,6 +132,6 @@ export const careers: TimelineItem[] = [
     <li>Implemented parallel model building on EMR clusters</li>
     <li>Implemented bigram and trigram model for product recommendation: frequently bought together recommender</li>
     </ul>`,
-    logoFile: "coveo.png",
+    logoFile: "coveo.webp",
   },
 ];

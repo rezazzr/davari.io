@@ -18,8 +18,8 @@ export const education: TimelineItem[] = [
               </ul>
           </li>
         </ul>`,
-    logoFile: "mila.png",
-    logoFile2: "concordia.png",
+    logoFile: "mila.webp",
+    logoFile2: "concordia.webp",
   },
   {
     name: "Concordia University",
@@ -36,20 +36,20 @@ export const education: TimelineItem[] = [
               </ul>
           </li>
         </ul>`,
-    logoFile: "concordia.png",
+    logoFile: "concordia.webp",
   },
   {
     name: "McGill University",
     link: "https://www.mcgill.ca/",
     date: "Sep 2013 - Dec 2016",
     descr: `<br> <ul> <li>Bachelor of Science: Double Major in Mathematics and Computer Science</li> <li>Represented McGill University in Putnam Competition in both 2014 and 2015</li> </ul>`,
-    logoFile: "mcgill.png",
+    logoFile: "mcgill.webp",
   },
   {
     name: "Dawson College",
     link: "https://www.dawsoncollege.qc.ca/",
     date: "Sep 2011 - May 2013",
     descr: `<br> <ul> <li>DEC in Pure and Applied Science</li> <li>Dawson Mathematics Competition: 1<sup>st</sup> place in 2012 and 2<sup>nd</sup> place in 2011 </li> </ul>`,
-    logoFile: "dawson.png",
+    logoFile: "dawson.webp",
   },
 ];
