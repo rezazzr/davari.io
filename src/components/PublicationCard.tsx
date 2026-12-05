@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { FaFilePdf, FaTrophy } from "react-icons/fa";
 import CollapsibleButton from "./CollapsibleSection";
 import CopyButton from "./CopyButton";
+import MediaVisual from "./MediaVisual";
 import SurfaceCard from "./SurfaceCard";
 import CitationDisplay from "./CitationDisplay";
 import type { Publication } from "@/data/publications";
@@ -26,12 +26,11 @@ export default function PublicationCard({ publication, priority = false }: Publi
     <SurfaceCard className="p-6">
       <div className="flex flex-col gap-6 lg:flex-row">
         <div className="shrink-0 lg:w-72">
-          <Image
+          <MediaVisual
             src={`/assets/img/${publication.visual}`}
             alt={publication.name}
             width={320}
             height={320}
-            loading={priority ? "eager" : "lazy"}
             priority={priority}
             className="rounded-lg"
             style={{ maxHeight: "320px", objectFit: "contain" }}

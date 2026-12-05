@@ -96,7 +96,7 @@ export const publications: Publication[] = [
   year       = {2022},
   month      = {December},
 }`,
-    visual: "cka_comical_op.gif",
+    visual: "cka_comical_op.mp4",
   },
   {
     name: "Probing Representation Forgetting in Supervised and Unsupervised Continual Learning",
@@ -111,7 +111,7 @@ export const publications: Publication[] = [
   year       = {2022},
   month      = {June},
 }`,
-    visual: "imagenet_200_tasks.gif",
+    visual: "imagenet_200_tasks.mp4",
   },
   {
     name: "On the Inadequacy of CKA as a Measure of Similarity in Deep Learning",
@@ -126,7 +126,7 @@ export const publications: Publication[] = [
   year       = {2022},
   month      = {April},
 }`,
-    visual: "cka_analytical_op.gif",
+    visual: "cka_analytical_op.mp4",
   },
   {
     name: "Probing Representation Forgetting in Continual Learning",
@@ -141,7 +141,7 @@ export const publications: Publication[] = [
   year       = {2021},
   month      = {December},
 }`,
-    visual: "depth_forgetting.gif",
+    visual: "depth_forgetting.mp4",
   },
   {
     name: "Semantic Similarity Matching Using Contextualized Representations",
@@ -157,7 +157,7 @@ export const publications: Publication[] = [
   year       = {2021},
   month      = {June},
 }`,
-    visual: "semantic_matching_op.gif",
+    visual: "semantic_matching_op.mp4",
   },
   {
     name: "TIMBERT: Toponym Identifier For The Medical Domain Based on BERT",
@@ -173,7 +173,7 @@ export const publications: Publication[] = [
   year       = {2020},
   month      = {December},
 }`,
-    visual: "timbert.gif",
+    visual: "timbert.mp4",
   },
   {
     name: "Toponym Identification in Epidemiology Articles - A Deep Learning Approach",
@@ -190,6 +190,6 @@ export const publications: Publication[] = [
   year       = {2019},
   month      = {April},
 }`,
-    visual: "toponym.gif",
+    visual: "toponym.mp4",
   },
 ];
