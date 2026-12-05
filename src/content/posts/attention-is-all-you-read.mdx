@@ -19,9 +19,10 @@ Other regions in Figure 1 (b) such as the background, or the color of the person
 not contribute to our decision-making.
 
 <img
-  src="/assets/img/attention_to_maple_syrup.png"
+  src="/assets/img/attention_to_maple_syrup.webp"
   alt="attention to maple syrup"
   class="responsive-img"
+  decoding="async"
 />
 
 _Figure 1: (a) Masked image (b) Attention to the pink circles help guess the content of the masked region,
@@ -40,9 +41,11 @@ Hence, as shown in Figure 2, the word _drank_ attends to the word _water_,
 however it does not directly attend to the word _glass_.
 
 <img
-  src="/assets/img/word_attention.png"
+  src="/assets/img/word_attention.webp"
   alt="self attention in sentence"
   class="responsive-img"
+  loading="lazy"
+  decoding="async"
 />
 
 _Figure 2: Solid arrows indicate high attention. Dashed arrow indicates low attention._
@@ -78,9 +81,11 @@ LSTM or GRU units. Figure 3 shows the encoder-decoder model used in neural machi
     French: La pastèque est délicieuse.
 
 <img
-  src="/assets/img/encoder_decoder_in_seq2seq.png"
+  src="/assets/img/encoder_decoder_in_seq2seq.webp"
   alt="sequence to sequence encoding-decoding architecture"
   class="responsive-img"
+  loading="lazy"
+  decoding="async"
 />
 
 _Figure 3: Encoder-decoder architecture used in neural machine translation,
@@ -103,9 +108,11 @@ encoder-decoder network is not affected by the length of the source sentences. F
 augmented with an attention mechanism to construct dynamic context vectors.
 
 <img
-  src="/assets/img/encoder_decoder_with_attention.png"
+  src="/assets/img/encoder_decoder_with_attention.webp"
   alt="sequence to sequence encoding-decoding architecture with attention"
   class="responsive-img"
+  loading="lazy"
+  decoding="async"
 />
 
 _Figure 4: Encoder-decoder architecture augmented with attention mechanism used in neural machine translation,
@@ -114,9 +121,11 @@ translating the sentence "Watermelon is delicious" to French. Bright red arrows 
 # Formal Definition
 
 <img
-  src="/assets/img/NTM_bahdanau.png"
+  src="/assets/img/NTM_bahdanau.webp"
   alt="Bahdanau neural machine translation architecture"
   class="responsive-img"
+  loading="lazy"
+  decoding="async"
 />
 
 _Figure 5: Neural machine translation architecture used by [Bahdanau et al. (May 2015)](https://arxiv.org/abs/1409.0473)._
@@ -179,9 +188,11 @@ alignment scores, explicitly showing the correlation between input and output wo
 alignment scores for an English-French translation.
 
 <img
-  src="/assets/img/alignment_matrix_example.png"
+  src="/assets/img/alignment_matrix_example.webp"
   alt="an example of alignment score matrix"
   class="responsive-img"
+  loading="lazy"
+  decoding="async"
 />
 
 _Figure 6: Matrix of alignment scores for the translation of "This will change my future with my family,"
@@ -309,9 +320,11 @@ in this figure. The word _because_ is an explicit discourse marker which indicat
 green attention heads (marked with thicker borders) in Figure 7 have successfully captured this dependency relation.
 
 <img
-  src="/assets/img/multi-head-attention-example.png"
+  src="/assets/img/multi-head-attention-example.webp"
   alt="multi-head attention alignment score example"
   class="responsive-img"
+  loading="lazy"
+  decoding="async"
 />
 
 _Figure 7: Matrix of alignment scores of the multi-head self attention model for the word "because" in the sentence
@@ -340,9 +353,11 @@ Where $W^O$, $W_i^Q$, $W_i^K$, and $W_i^V$ are matrix projections to be learned.
 attention architecture.
 
 <img
-  src="/assets/img/transformer-architecture.png"
+  src="/assets/img/transformer-architecture.webp"
   alt="multi-head attention architecture"
   class="responsive-img"
+  loading="lazy"
+  decoding="async"
 />
 
 _Figure 8: Multi-head attention architecture. The image was taken from ([Vaswani et al., January 2017](https://arxiv.org/abs/1706.03762))._
@@ -354,9 +369,11 @@ models ([Sutskever et al., December 2014](https://arxiv.org/abs/1409.3215)). The
 the **encoder** and the **decoder** module.
 
 <img
-  src="/assets/img/transformer_model_architecture.png"
+  src="/assets/img/transformer_model_architecture.webp"
   alt="transformer model architecture"
   class="responsive-img"
+  loading="lazy"
+  decoding="async"
 />
 
 _Figure 9: Transformer model architecture. The image was taken from ([Vaswani et al., January 2017](https://arxiv.org/abs/1706.03762))._
