@@ -1,7 +1,6 @@
 import { projects } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
 import RevealOnScroll from "@/components/RevealOnScroll";
-import { REVEAL_ANIMATION_DELAY_INCREMENT_MS } from "@/lib/constants";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
@@ -16,11 +15,15 @@ export default function ProjectsPage() {
       <h1 className="text-2xl font-bold text-heading">Selected Projects</h1>
 
       <div className="mt-8 space-y-8">
-        {projects.map((project, i) => (
-          <RevealOnScroll key={project.name} delay={i * REVEAL_ANIMATION_DELAY_INCREMENT_MS}>
-            <ProjectCard project={project} />
-          </RevealOnScroll>
-        ))}
+        {projects.map((project, i) =>
+          i < 2 ? (
+            <ProjectCard key={project.name} project={project} priority />
+          ) : (
+            <RevealOnScroll key={project.name}>
+              <ProjectCard project={project} />
+            </RevealOnScroll>
+          )
+        )}
       </div>
     </div>
   );

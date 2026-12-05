@@ -1,23 +1,24 @@
-import Image from "next/image";
 import { FaGithub, FaFileAlt } from "react-icons/fa";
 import type { Project } from "@/data/projects";
+import MediaVisual from "./MediaVisual";
 import SurfaceCard from "./SurfaceCard";
 
 interface ProjectCardProps {
   project: Project;
+  priority?: boolean;
 }
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({ project, priority = false }: ProjectCardProps) {
   return (
     <SurfaceCard className="p-6">
       <div className="flex flex-col gap-6 md:flex-row">
         <div className="shrink-0 md:w-48">
-          <Image
+          <MediaVisual
             src={`/assets/img/${project.visual}`}
             alt={project.name}
             width={200}
             height={200}
-            loading="lazy"
+            priority={priority}
             className={project.round ? "rounded-full" : "rounded-lg"}
             style={{ objectFit: "contain" }}
           />
