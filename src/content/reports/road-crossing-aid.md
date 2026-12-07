@@ -483,6 +483,8 @@ a=actor_critic_F(gamma,lambda_theta,lambda_w,alpha_theta,alpha_w,theta,w)
 
 **Output**
 
+<div id="recorded-episode" data-reading-tool="road-episode"></div>
+
 <div class="report-storyboard" role="group" aria-label="Eight recorded steps and their saved transcripts">
 <div>
 <figure id="figure-6">

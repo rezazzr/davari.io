@@ -142,6 +142,8 @@ All $3$ methods use the actor and critic defined above. What changes is which up
 | **[Critic trace only](#policy-critic)** | None | `z_w` |
 | **[One-step returns](#policy-one-step)** | None | None |
 
+<div id="compare-updates" data-reading-tool="policy-updates"></div>
+
 ### 2.1 Actor-critic with eligibility traces (episodic)
 Below function is based on the algorithm in [Sutton and Barto](https://mitpress.mit.edu/9780262039246/reinforcement-learning/) page $274$. It runs the algorithm for one episode of the problem and then returns the parameters $\theta$ and $w$ at the end of that episode along with whether the episode was a success or failure.
 
@@ -279,6 +281,8 @@ plt.show()
 **Output**
 
 **Traces on the actor and critic.** Each panel shows one recorded discount factor (γ), in ascending order. The larger chart below compares all nine with the random baseline. See the [source note on the sweep](#232-plots).
+
+<div id="compare-discount" data-reading-tool="policy-plots"></div>
 
 <div class="report-sweep" role="group" aria-label="Traces on the actor and critic">
 <figure id="figure-1">
@@ -704,6 +708,7 @@ plt.show()
 </figure>
 
 ## 3. Conclusion
+
 The report compares $3$ methods over $300$ training episodes per run, with ten runs scheduled for each setting. FrozenLake is stochastic, and these values do not establish that the one-point difference is statistically meaningful. See the [plotting note](#232-plots) before interpreting their scale.
 
 **Reported training comparison**

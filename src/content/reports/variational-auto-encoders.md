@@ -82,6 +82,8 @@ We trained the model once for each way of increasing the feature map size. [Figu
 
 For a closer comparison, [open the native image and inspect the forehead, cheeks and nose](/assets/img/reports/variational-auto-encoders/upsampling.webp).
 
+<div id="texture-comparison" data-reading-tool="vae-textures"></div>
+
 ### 2.2 Arithmetic difference
 
 In terms of arithmetic approach, the Nearest-Neighbor and Bi-linear method are much more
@@ -227,6 +229,8 @@ to the first and second method of interpolation respectively.
 </figcaption>
 </figure>
 
+<div id="interpolation-frames" data-reading-tool="vae-frames"></div>
+
 The difference between these two methods is that, in the first method we are interpolating
 between the images in the data manifold and hence, every intermediate step of this interpolation
 corresponds to an image on where the data lives. In the second method, we are
@@ -240,7 +244,7 @@ way, but the second image is producing a shadow artifact as emphasized by the re
 
 ## 4 Quantitative evaluations
 
-> **Reported estimate: 2.51 bits per pixel** for this model, using 2,000 importance samples. The derivation below retains the report's notation.
+<div class="reported-result"><span>Reported result</span><strong>2.51 bits per pixel</strong>For this model, using 2,000 importance samples. The derivation below retains the report's notation.</div>
 
 In this part we are going to evaluate our model based on bits-per-pixel (bpp) using the
 following importance sampling estimation of the log likelihood with $K = 2000$:

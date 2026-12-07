@@ -80,6 +80,8 @@ def feature_computer(state,p,gamma):
 
 For our environment, we calculated the exact value of matrix $P_\pi$ and we present it below in the variable **p**. We then pursue to compute the exact value of the matrix $\phi_\pi$ and store it into the variable **true_val**.
 
+<div id="transition-matrix">
+
 ```python
 p=np.array([[0.5,0.25,0,0,0.25,0,0,0,0,0,0,0,0,0,0,0]
           ,[0.25,0.25,0.25,0,0,0.25,0,0,0,0,0,0,0,0,0,0]
@@ -101,6 +103,8 @@ gamma=0.25
 state='No'
 true_val=feature_computer(state,p,gamma)
 ```
+
+</div>
 
 ### 2.3 SR approximation
 Below we will learn the value of SR a $\mathrm{TD}(0)$ update rule. We let the our learning happen over $100,000$ episodes and each episode will be explored for a maximum of $100$ steps. The learning rate is set to be $0.001$ and $\gamma=0.25$. The value of learning rate was found by try and error and the value of $\gamma$ was picked arbitrarily. The matrix $M$ will hold the approximate value of SR. After each iteration we measure the norm of the difference between the exact and approximate SR to investigate the convergence of the learned SR to the exact true value of SR.
@@ -185,85 +189,87 @@ for i in range(16):
 
 The plots follow the FrozenLake grid, from starting position (0, 0) at the top left to (3, 3) at the bottom right. Each label gives (row, column), with both coordinates numbered from 0 to 3. Select a plot to view it at full size.
 
+<div id="state-comparison" data-reading-tool="sr-state"></div>
+
 <div id="future-occupancy-grid" role="group" aria-label="Predicted future occupancy by FrozenLake starting position" class="mx-auto grid max-w-5xl grid-cols-4 gap-1 sm:gap-2 [&>figure]:my-0">
 <figure id="figure-2">
 <a href="/assets/img/reports/successor-representation/figure-02.webp"><img class="responsive-img" src="/assets/img/reports/successor-representation/figure-02.webp" width="460" height="313" alt="Predicted future occupancy starting from FrozenLake position (0, 0)." loading="lazy" decoding="async"></a>
-<figcaption>(0, 0)</figcaption>
+<figcaption><a href="#transition-matrix" data-tool-target="sr-state" data-choice="0" aria-label="Inspect starting position (0, 0)">(0, 0)</a></figcaption>
 </figure>
 
 <figure id="figure-3">
 <a href="/assets/img/reports/successor-representation/figure-03.webp"><img class="responsive-img" src="/assets/img/reports/successor-representation/figure-03.webp" width="460" height="313" alt="Predicted future occupancy starting from FrozenLake position (0, 1)." loading="lazy" decoding="async"></a>
-<figcaption>(0, 1)</figcaption>
+<figcaption><a href="#transition-matrix" data-tool-target="sr-state" data-choice="1" aria-label="Inspect starting position (0, 1)">(0, 1)</a></figcaption>
 </figure>
 
 <figure id="figure-4">
 <a href="/assets/img/reports/successor-representation/figure-04.webp"><img class="responsive-img" src="/assets/img/reports/successor-representation/figure-04.webp" width="460" height="313" alt="Predicted future occupancy starting from FrozenLake position (0, 2)." loading="lazy" decoding="async"></a>
-<figcaption>(0, 2)</figcaption>
+<figcaption><a href="#transition-matrix" data-tool-target="sr-state" data-choice="2" aria-label="Inspect starting position (0, 2)">(0, 2)</a></figcaption>
 </figure>
 
 <figure id="figure-5">
 <a href="/assets/img/reports/successor-representation/figure-05.webp"><img class="responsive-img" src="/assets/img/reports/successor-representation/figure-05.webp" width="460" height="313" alt="Predicted future occupancy starting from FrozenLake position (0, 3)." loading="lazy" decoding="async"></a>
-<figcaption>(0, 3)</figcaption>
+<figcaption><a href="#transition-matrix" data-tool-target="sr-state" data-choice="3" aria-label="Inspect starting position (0, 3)">(0, 3)</a></figcaption>
 </figure>
 
 <figure id="figure-6">
 <a href="/assets/img/reports/successor-representation/figure-06.webp"><img class="responsive-img" src="/assets/img/reports/successor-representation/figure-06.webp" width="460" height="313" alt="Predicted future occupancy starting from FrozenLake position (1, 0)." loading="lazy" decoding="async"></a>
-<figcaption>(1, 0)</figcaption>
+<figcaption><a href="#transition-matrix" data-tool-target="sr-state" data-choice="4" aria-label="Inspect starting position (1, 0)">(1, 0)</a></figcaption>
 </figure>
 
 <figure id="figure-7">
 <a href="/assets/img/reports/successor-representation/figure-07.webp"><img class="responsive-img" src="/assets/img/reports/successor-representation/figure-07.webp" width="460" height="313" alt="Predicted future occupancy starting from FrozenLake position (1, 1)." loading="lazy" decoding="async"></a>
-<figcaption>(1, 1)</figcaption>
+<figcaption><a href="#transition-matrix" data-tool-target="sr-state" data-choice="5" aria-label="Inspect starting position (1, 1)">(1, 1)</a></figcaption>
 </figure>
 
 <figure id="figure-8">
 <a href="/assets/img/reports/successor-representation/figure-08.webp"><img class="responsive-img" src="/assets/img/reports/successor-representation/figure-08.webp" width="460" height="313" alt="Predicted future occupancy starting from FrozenLake position (1, 2)." loading="lazy" decoding="async"></a>
-<figcaption>(1, 2)</figcaption>
+<figcaption><a href="#transition-matrix" data-tool-target="sr-state" data-choice="6" aria-label="Inspect starting position (1, 2)">(1, 2)</a></figcaption>
 </figure>
 
 <figure id="figure-9">
 <a href="/assets/img/reports/successor-representation/figure-09.webp"><img class="responsive-img" src="/assets/img/reports/successor-representation/figure-09.webp" width="460" height="313" alt="Predicted future occupancy starting from FrozenLake position (1, 3)." loading="lazy" decoding="async"></a>
-<figcaption>(1, 3)</figcaption>
+<figcaption><a href="#transition-matrix" data-tool-target="sr-state" data-choice="7" aria-label="Inspect starting position (1, 3)">(1, 3)</a></figcaption>
 </figure>
 
 <figure id="figure-10">
 <a href="/assets/img/reports/successor-representation/figure-10.webp"><img class="responsive-img" src="/assets/img/reports/successor-representation/figure-10.webp" width="460" height="313" alt="Predicted future occupancy starting from FrozenLake position (2, 0)." loading="lazy" decoding="async"></a>
-<figcaption>(2, 0)</figcaption>
+<figcaption><a href="#transition-matrix" data-tool-target="sr-state" data-choice="8" aria-label="Inspect starting position (2, 0)">(2, 0)</a></figcaption>
 </figure>
 
 <figure id="figure-11">
 <a href="/assets/img/reports/successor-representation/figure-11.webp"><img class="responsive-img" src="/assets/img/reports/successor-representation/figure-11.webp" width="460" height="313" alt="Predicted future occupancy starting from FrozenLake position (2, 1)." loading="lazy" decoding="async"></a>
-<figcaption>(2, 1)</figcaption>
+<figcaption><a href="#transition-matrix" data-tool-target="sr-state" data-choice="9" aria-label="Inspect starting position (2, 1)">(2, 1)</a></figcaption>
 </figure>
 
 <figure id="figure-12">
 <a href="/assets/img/reports/successor-representation/figure-12.webp"><img class="responsive-img" src="/assets/img/reports/successor-representation/figure-12.webp" width="460" height="313" alt="Predicted future occupancy starting from FrozenLake position (2, 2)." loading="lazy" decoding="async"></a>
-<figcaption>(2, 2)</figcaption>
+<figcaption><a href="#transition-matrix" data-tool-target="sr-state" data-choice="10" aria-label="Inspect starting position (2, 2)">(2, 2)</a></figcaption>
 </figure>
 
 <figure id="figure-13">
 <a href="/assets/img/reports/successor-representation/figure-13.webp"><img class="responsive-img" src="/assets/img/reports/successor-representation/figure-13.webp" width="460" height="313" alt="Predicted future occupancy starting from FrozenLake position (2, 3)." loading="lazy" decoding="async"></a>
-<figcaption>(2, 3)</figcaption>
+<figcaption><a href="#transition-matrix" data-tool-target="sr-state" data-choice="11" aria-label="Inspect starting position (2, 3)">(2, 3)</a></figcaption>
 </figure>
 
 <figure id="figure-14">
 <a href="/assets/img/reports/successor-representation/figure-14.webp"><img class="responsive-img" src="/assets/img/reports/successor-representation/figure-14.webp" width="460" height="313" alt="Predicted future occupancy starting from FrozenLake position (3, 0)." loading="lazy" decoding="async"></a>
-<figcaption>(3, 0)</figcaption>
+<figcaption><a href="#transition-matrix" data-tool-target="sr-state" data-choice="12" aria-label="Inspect starting position (3, 0)">(3, 0)</a></figcaption>
 </figure>
 
 <figure id="figure-15">
 <a href="/assets/img/reports/successor-representation/figure-15.webp"><img class="responsive-img" src="/assets/img/reports/successor-representation/figure-15.webp" width="460" height="313" alt="Predicted future occupancy starting from FrozenLake position (3, 1)." loading="lazy" decoding="async"></a>
-<figcaption>(3, 1)</figcaption>
+<figcaption><a href="#transition-matrix" data-tool-target="sr-state" data-choice="13" aria-label="Inspect starting position (3, 1)">(3, 1)</a></figcaption>
 </figure>
 
 <figure id="figure-16">
 <a href="/assets/img/reports/successor-representation/figure-16.webp"><img class="responsive-img" src="/assets/img/reports/successor-representation/figure-16.webp" width="460" height="313" alt="Predicted future occupancy starting from FrozenLake position (3, 2)." loading="lazy" decoding="async"></a>
-<figcaption>(3, 2)</figcaption>
+<figcaption><a href="#transition-matrix" data-tool-target="sr-state" data-choice="14" aria-label="Inspect starting position (3, 2)">(3, 2)</a></figcaption>
 </figure>
 
 <figure id="figure-17">
 <a href="/assets/img/reports/successor-representation/figure-17.webp"><img class="responsive-img" src="/assets/img/reports/successor-representation/figure-17.webp" width="460" height="313" alt="Predicted future occupancy starting from FrozenLake position (3, 3)." loading="lazy" decoding="async"></a>
-<figcaption>(3, 3)</figcaption>
+<figcaption><a href="#transition-matrix" data-tool-target="sr-state" data-choice="15" aria-label="Inspect starting position (3, 3)">(3, 3)</a></figcaption>
 </figure>
 </div>
 
@@ -783,6 +789,8 @@ As seen above (and in previous plots) we can see that in comparison to the **SR*
 Also once the reward function changed, the vanilla $\mathrm {TD}(0)$ method could not recover and its error started spiking up. But in the **SR** approach this change in the reward function was not an issue for the model and the error decreased even faster.
 
 This concludes our report on the robustness of **SR** towards change in the reward function, and its speed in learning the value function in comparison to the vanilla $\mathrm {TD}(0)$.
+
+[Back to the reward-switch tracking method](#4-tracking-with-sr).
 
 ## 5. Eigendecomposition
 In this section we will compute the approximate SR matrix for the [$8\times 8$ FrozenLake environment](https://gymnasium.farama.org/environments/toy_text/frozen_lake/).  Given the SR matrix, we will compute its eigendecomposition and plot its eigenvectors.
