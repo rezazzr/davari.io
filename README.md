@@ -45,7 +45,7 @@ Push to `master` branch to trigger automatic GitHub Actions deployment to GitHub
 
 ## Features
 
-- Responsive design with Tailwind CSS
+- Responsive home page built with Tailwind CSS. On wide screens, About spans both columns beneath the portrait and Skills, with Career and Education side by side below it. On phones, About follows the portrait.
 - Dark/light theme toggle
 - Blog with syntax highlighting and LaTeX rendering
 - Interactive charts (Chart.js)

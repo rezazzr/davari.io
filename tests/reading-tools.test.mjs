@@ -26,6 +26,33 @@ async function open(page, id) {
   return tool;
 }
 
+test("the home page gives About a full row and keeps the mobile reading order", async t => {
+  const page = await article(t, "/");
+  for (const width of [1280, 1024, 1023, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const layout = await page.getByRole("main").evaluate(async main => {
+      await new Promise(requestAnimationFrame);
+      const headings = [...main.querySelectorAll("h2")];
+      const heading = name => headings.find(el => el.textContent === name);
+      const portrait = main.querySelector("img").getBoundingClientRect();
+      const skills = heading("Skills").parentElement.getBoundingClientRect();
+      const about = heading("About").parentElement.getBoundingClientRect();
+      const text = heading("About").nextElementSibling.getBoundingClientRect();
+      const career = heading("Career").getBoundingClientRect();
+      const education = heading("Education").getBoundingClientRect();
+      return {
+        fullWidth: Math.abs(text.left - career.left) <= 1 && Math.abs(text.right - education.right) <= 1,
+        wide: portrait.right <= skills.left && Math.max(portrait.bottom, skills.bottom) <= about.top
+          && about.bottom <= career.top && Math.abs(career.top - education.top) <= 1,
+        stacked: portrait.bottom <= about.top && about.bottom <= skills.top
+          && skills.bottom <= career.top && career.bottom <= education.top,
+      };
+    });
+    assert.ok(layout.fullWidth, `About leaves part of the row empty at ${width}px`);
+    assert.ok(width >= 1024 ? layout.wide : layout.stacked, `Unexpected section order at ${width}px`);
+  }
+});
+
 test("expanded publication citations wrap inside their cards and leave Copy accessible", async t => {
   const page = await article(t, "/publication", { viewport: { width: 1032, height: 900 } });
   for (const title of [/^Model breadcrumbs:/, /^Reliability of CKA/]) {
