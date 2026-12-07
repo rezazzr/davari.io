@@ -101,6 +101,7 @@ local preview origin can be selected with `READING_BASE_URL`.
 
 ## Mobile Optimizations
 
+- **Publication citations:** Cards stack the figure above the text when the card is narrow. BibTeX wraps within the card, with Copy on its own row.
 - **Header overflow handling:** Job title abbreviates to "Sr." on mobile and scrolls smoothly with marquee animation when text exceeds container width
 - **Radar chart responsiveness:** Skill labels scale down from 12px to 10px on narrow screens (<400px width) to prevent overlap
 - **Dynamic resize detection:** Components respond to orientation changes and window resizing in real-time

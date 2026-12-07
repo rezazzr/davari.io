@@ -26,6 +26,39 @@ async function open(page, id) {
   return tool;
 }
 
+test("expanded publication citations wrap inside their cards and leave Copy accessible", async t => {
+  const page = await article(t, "/publication", { viewport: { width: 1032, height: 900 } });
+  for (const title of [/^Model breadcrumbs:/, /^Reliability of CKA/]) {
+    const card = page.locator("main .rounded-xl").filter({ has: page.getByRole("heading", { name: title }) });
+    const cite = card.getByRole("button", { name: "Cite", exact: true });
+    await cite.click();
+    const pre = card.locator("pre");
+    await pre.waitFor();
+    for (const width of [1032, 1024, 1280, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const layout = await card.evaluate(async el => {
+        await new Promise(requestAnimationFrame);
+        const pre = el.querySelector("pre");
+        const copy = el.querySelector('button[aria-label="Copy citation"]').getBoundingClientRect();
+        const card = el.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const fits = rect => rect.left >= card.left - 1 && rect.right <= card.right + 1;
+        return {
+          textFits: fits(range.getBoundingClientRect()),
+          copyFits: fits(copy) && copy.top >= pre.getBoundingClientRect().bottom - 1,
+          overflow: pre.scrollWidth - pre.clientWidth,
+        };
+      });
+      assert.ok(layout.textFits, `BibTeX extends outside the card at ${width}px`);
+      assert.ok(layout.copyFits, `Copy does not fit below the citation at ${width}px`);
+      assert.ok(layout.overflow <= 1, `BibTeX needs horizontal scrolling at ${width}px`);
+    }
+    await cite.click();
+    assert.ok(await pre.isHidden());
+  }
+});
+
 test("policy selections keep the source figure mapping and exact update lines", async t => {
   const page = await article(t, "/projects/policy-gradient-methods#compare-discount");
   await page.locator("#compare-discount details[open]").waitFor();

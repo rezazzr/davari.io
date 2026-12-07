@@ -23,9 +23,9 @@ export default function PublicationCard({ publication, priority = false }: Publi
     setOpenSection((prev) => (prev === section ? null : section));
 
   return (
-    <SurfaceCard className="p-6">
-      <div className="flex flex-col gap-6 lg:flex-row">
-        <div className="shrink-0 lg:w-72">
+    <SurfaceCard className="@container p-6">
+      <div className="flex flex-col gap-6 @2xl:flex-row">
+        <div className="shrink-0 @2xl:w-72">
           <MediaVisual
             src={`/assets/img/${publication.visual}`}
             alt={publication.name}
@@ -37,7 +37,7 @@ export default function PublicationCard({ publication, priority = false }: Publi
           />
         </div>
 
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           <h3 className="text-lg font-semibold">{publication.name}</h3>
           <p
             className="mt-1 text-sm text-text-muted [&_a]:text-primary [&_a]:underline [&_sup]:text-xs"
@@ -84,15 +84,13 @@ export default function PublicationCard({ publication, priority = false }: Publi
               {openSection === "abstract" ? (
                 <p className="text-sm leading-relaxed">{publication.descr}</p>
               ) : (
-                <div className="relative overflow-x-auto">
-                  <div className="pr-20">
-                    <CitationDisplay citation={publication.cite} />
-                  </div>
+                <div className="flex flex-col gap-2 wrap-anywhere">
+                  <CitationDisplay citation={publication.cite} />
                   <CopyButton
                     value={publication.cite}
                     label="citation"
                     variant="subtle"
-                    className="absolute right-4 bottom-4"
+                    className="self-end"
                   />
                 </div>
               )}
