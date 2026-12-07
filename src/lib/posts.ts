@@ -1,13 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import { unified } from "unified";
-import remarkParse from "remark-parse";
-import remarkGfm from "remark-gfm";
-import remarkMath from "remark-math";
-import remarkRehype from "remark-rehype";
-import rehypeKatex from "rehype-katex";
-import rehypeStringify from "rehype-stringify";
+import { renderMarkdown } from "./markdown";
 
 const postsDirectory = path.join(process.cwd(), "src/content/posts");
 
@@ -59,15 +53,6 @@ export async function getPostBySlug(slug: string) {
   const fileContents = fs.readFileSync(fullPath, "utf8");
   const { data, content } = matter(fileContents);
 
-  const result = await unified()
-    .use(remarkParse)
-    .use(remarkGfm)
-    .use(remarkMath)
-    .use(remarkRehype, { allowDangerousHtml: true })
-    .use(rehypeKatex)
-    .use(rehypeStringify, { allowDangerousHtml: true })
-    .process(content);
-
   return {
     meta: {
       slug,
@@ -76,6 +61,6 @@ export async function getPostBySlug(slug: string) {
       excerpt: data.excerpt || "",
       tags: data.tags || [],
     } as PostMeta,
-    contentHtml: String(result),
+    contentHtml: await renderMarkdown(content),
   };
 }
