@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/posts";
 import { courses } from "@/data/courses";
+import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site-config";
 
 export const dynamic = "force-static";
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog",
     "/publication",
     "/projects",
+    ...projects.map(({ reportSlug }) => `/projects/${reportSlug}`),
     "/teaching",
     ...courses.map((course) => course.link),
     "/faq",
