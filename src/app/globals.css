@@ -315,7 +315,7 @@ body {
 @container (max-width: 30rem) {
   .report-storyboard { gap: 0.5rem; }
   .article-reader .report-storyboard pre { padding: 0.4rem; }
-  .article-reader .stack-table :is(table, tbody, tr, td, th) { display: block; }
+  .article-reader .stack-table :is(table, caption, tbody, tr, td, th) { display: block; }
   .article-reader .stack-table thead { @apply sr-only; }
   .article-reader .stack-table td::before {
     content: attr(data-label) ": ";
@@ -396,6 +396,10 @@ body {
 
   .article-reader table {
     overflow-wrap: anywhere;
+  }
+
+  .article-reader .stack-table th {
+    overflow-wrap: break-word;
   }
 
   .article-reader .parameter-table table {

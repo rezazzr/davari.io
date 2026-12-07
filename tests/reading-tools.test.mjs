@@ -83,6 +83,42 @@ test("Abstract and Cite span the full card below the responsive publication head
   }
 });
 
+test("report captions span their tables on both sides of the mobile layout switch", async t => {
+  for (const slug of ["reinforcement-learning-cricket", "neural-turing-machines", "road-crossing-aid", "adam-convergence"]) {
+    const page = await article(t, `/projects/${slug}`);
+    const captions = page.locator("article table > caption");
+    await captions.first().waitFor();
+    for (const width of [320, 452, 529, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      const narrow = await captions.evaluateAll(async captions => {
+        await new Promise(requestAnimationFrame);
+        return captions.filter(caption => {
+          const box = caption.getBoundingClientRect();
+          const table = caption.parentElement.getBoundingClientRect();
+          return Math.abs(box.left - table.left) > 1 || Math.abs(box.right - table.right) > 1;
+        }).map(caption => caption.textContent);
+      });
+      assert.deepEqual(narrow, [], `${slug} at ${width}px`);
+    }
+  }
+});
+
+test("short comparison headers keep whole words when the columns first fit", async t => {
+  for (const [slug, role, name] of [
+    ["adam-convergence", "columnheader", "Panel"],
+    ["reinforcement-learning-cricket", "rowheader", "Team 1"],
+  ]) {
+    const page = await article(t, `/projects/${slug}`, { viewport: { width: 529, height: 844 } });
+    const lines = await page.getByRole(role, { name, exact: true }).evaluate(cell => {
+      const word = document.createRange();
+      word.setStart(cell.firstChild, 0);
+      word.setEnd(cell.firstChild, cell.textContent.split(" ")[0].length);
+      return word.getClientRects().length;
+    });
+    assert.equal(lines, 1, `${name} starts with a broken word`);
+  }
+});
+
 test("policy selections keep the source figure mapping and exact update lines", async t => {
   const page = await article(t, "/projects/policy-gradient-methods#compare-discount");
   await page.locator("#compare-discount details[open]").waitFor();

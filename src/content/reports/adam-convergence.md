@@ -212,6 +212,8 @@ converge to the same value in some cases.
 
 <div id="experiment-panels" data-reading-tool="adam-panels"></div>
 
+<div class="report-table stack-table">
+
 **How to read Figure 2**
 
 | Panel | Experiment | What was tested |
@@ -220,6 +222,8 @@ converge to the same value in some cases.
 | **<a href="#figure-2" data-tool-target="adam-panels" data-choice="b">(b)</a>** | Logistic regression on MNIST | Reproduction: loss in the convex setting. |
 | **<a href="#figure-2" data-tool-target="adam-panels" data-choice="c">(c)</a>** | Neural network on MNIST | Reproduction: loss in the nonconvex setting. |
 | **<a href="#figure-2" data-tool-target="adam-panels" data-choice="d">(d)</a>** | VAE on CelebA | Our extension: AMSGRAD has lower loss over the plotted run, but the losses may approach the same value. |
+
+</div>
 
 For the design behind the VAE extension, [the VAE report uses the same encoder and decoder diagram](/projects/variational-auto-encoders#figure-1) and explains the training conditions.
 

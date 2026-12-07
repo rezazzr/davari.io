@@ -74,8 +74,11 @@ For blog posts and project reports, label code fences `python`, `pseudocode`, or
 output or prose examples; unlabelled blocks and inline code also remain plain.
 For an annotated listing, use fence metadata such as `python focus=3` to mark a
 source line without adding characters to copied code. Put a standalone bold
-caption immediately above each report table. Bold a body cell only when it is
-the row header; use GFM alignment markers for numeric columns. Setup cells and
+caption immediately above each report table. Wrap prose comparison tables in
+`<div class="report-table stack-table">` so their captions span the full width
+and their rows show column labels on narrow screens. Keep numeric comparisons
+in columns. Bold a body cell only when it is the row header; use GFM alignment
+markers for numeric columns. Setup cells and
 mechanical logs may use native `details`, with the complete original fence inside.
 Follow the [editorial style rule](./AGENTS.md) when writing
 or revising prose, including captions and output labels.
