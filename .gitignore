@@ -43,3 +43,4 @@ npm-debug.log*
 *.dpth
 *.md5
 *.auxlock
+.github/copilot-instructions.md
