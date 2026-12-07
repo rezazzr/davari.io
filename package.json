@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:reading": "node --test tests/reading-tools.test.mjs"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.19",
@@ -33,6 +34,7 @@
     "@types/react-dom": "^19.1.0",
     "eslint": "^9.24.0",
     "eslint-config-next": "^15.3.0",
+    "playwright-core": "1.58.2",
     "postcss": "^8.5.10",
     "tailwindcss": "^4.1.3",
     "typescript": "^5.8.3"
