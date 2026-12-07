@@ -78,26 +78,26 @@ export default function PublicationCard({ publication, priority = false }: Publi
               onClick={() => toggle("cite")}
             />
           </div>
+        </div>
+      </div>
 
-          {openSection !== null && (
-            <div className="mt-3 rounded-lg border border-black/10 dark:border-white/10 bg-black/2 dark:bg-white/5 p-4">
-              {openSection === "abstract" ? (
-                <p className="text-sm leading-relaxed">{publication.descr}</p>
-              ) : (
-                <div className="flex flex-col gap-2 wrap-anywhere">
-                  <CitationDisplay citation={publication.cite} />
-                  <CopyButton
-                    value={publication.cite}
-                    label="citation"
-                    variant="subtle"
-                    className="self-end"
-                  />
-                </div>
-              )}
+      {openSection !== null && (
+        <div className="mt-3 rounded-lg border border-black/10 dark:border-white/10 bg-black/2 dark:bg-white/5 p-4">
+          {openSection === "abstract" ? (
+            <p className="text-sm leading-relaxed">{publication.descr}</p>
+          ) : (
+            <div className="flex flex-col gap-2 wrap-anywhere">
+              <CitationDisplay citation={publication.cite} />
+              <CopyButton
+                value={publication.cite}
+                label="citation"
+                variant="subtle"
+                className="self-end"
+              />
             </div>
           )}
         </div>
-      </div>
+      )}
     </SurfaceCard>
   );
 }

@@ -59,6 +59,30 @@ test("expanded publication citations wrap inside their cards and leave Copy acce
   }
 });
 
+test("Abstract and Cite span the full card below the responsive publication header", async t => {
+  const page = await article(t, "/publication");
+  const card = page.locator("main .rounded-xl").first();
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const name of ["Abstract", "Cite"]) {
+      await card.getByRole("button", { name, exact: true }).click();
+      const layout = await card.evaluate(el => {
+        const media = el.querySelector("img, video").getBoundingClientRect();
+        const title = el.querySelector("h3").getBoundingClientRect();
+        const controls = el.querySelector("button").parentElement.getBoundingClientRect();
+        const panel = el.querySelector(".rounded-lg.border").getBoundingClientRect();
+        return {
+          sideBySide: title.left >= media.right,
+          fullWidth: Math.abs(panel.left - media.left) < 1 && Math.abs(panel.right - title.right) < 1,
+          belowHeader: panel.top >= Math.max(media.bottom, controls.bottom) - 1,
+        };
+      });
+      assert.deepEqual(layout, { sideBySide: width === 1440, fullWidth: true, belowHeader: true },
+        `${name} layout at ${width}px`);
+    }
+  }
+});
+
 test("policy selections keep the source figure mapping and exact update lines", async t => {
   const page = await article(t, "/projects/policy-gradient-methods#compare-discount");
   await page.locator("#compare-discount details[open]").waitFor();
