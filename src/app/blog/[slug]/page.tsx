@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import MarkdownArticle from "@/components/MarkdownArticle";
+import ArticleReader from "@/components/ArticleReader";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
 
 export function generateStaticParams() {
@@ -44,6 +45,7 @@ export default async function BlogPostPage({
   const { slug } = await params;
   const { meta, contentHtml } = await getPostBySlug(slug);
   return (
+    <ArticleReader key={slug} blog>
     <MarkdownArticle title={meta.title} contentHtml={contentHtml}>
       <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-text-muted">
         <time>
@@ -72,5 +74,6 @@ export default async function BlogPostPage({
         </blockquote>
       )}
     </MarkdownArticle>
+    </ArticleReader>
   );
 }

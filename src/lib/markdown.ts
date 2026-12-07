@@ -50,11 +50,12 @@ const markdown = unified()
   })
   .use(rehypeStringify, { allowDangerousHtml: true });
 
-export async function renderMarkdown(content: string): Promise<string> {
-  return String(await markdown.process(content));
-}
-
+const postMarkdown = markdown().use(reportMarkup, { requireCaptions: false });
 const reportMarkdown = markdown().use(reportMarkup);
+
+export async function renderMarkdown(content: string): Promise<string> {
+  return String(await postMarkdown.process(content));
+}
 
 export async function renderReportMarkdown(content: string): Promise<string> {
   return String(await reportMarkdown.process(content));

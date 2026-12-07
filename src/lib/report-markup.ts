@@ -30,7 +30,7 @@ function highlightLine(code: Element, selected: number) {
   if (selected < 1 || selected >= line) throw new Error(`Invalid focus line ${selected} in report code fence`);
 }
 
-export default function reportMarkup() {
+export default function reportMarkup({ requireCaptions = true }: { requireCaptions?: boolean } = {}) {
   return (tree: Root) => {
     for (const [i, node] of tree.children.entries()) {
       if (node.type !== "element") continue;
@@ -45,11 +45,12 @@ export default function reportMarkup() {
       while (prev >= 0 && tree.children[prev].type === "text") prev--;
       const label = tree.children[prev];
       const strong = label?.type === "element" && label.tagName === "p" && label.children.length === 1 && label.children[0];
-      if (!strong || strong.type !== "element" || strong.tagName !== "strong") {
+      if (strong && strong.type === "element" && strong.tagName === "strong") {
+        tree.children[prev] = { type: "text", value: "" };
+        node.children.unshift({ type: "element", tagName: "caption", properties: {}, children: strong.children });
+      } else if (requireCaptions) {
         throw new Error("Report tables require a standalone bold caption directly above the table");
       }
-      tree.children[prev] = { type: "text", value: "" };
-      node.children.unshift({ type: "element", tagName: "caption", properties: {}, children: strong.children });
       const headers: string[] = [];
       for (const section of elements(node).filter(el => el.tagName === "thead" || el.tagName === "tbody")) {
         for (const row of elements(section)) {
