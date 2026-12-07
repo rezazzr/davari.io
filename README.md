@@ -41,7 +41,9 @@ npm run build         # Generate static export to `out/`
 npm exec --yes --package=serve@14 -- serve out --listen tcp://127.0.0.1:3000
 ```
 
-Push to `master` branch to trigger automatic GitHub Actions deployment to GitHub Pages.
+A push to `master` builds and uploads the site. A separate job publishes that build
+to GitHub Pages. If only publishing fails, select **Re-run failed jobs** in the
+workflow run to retry without rebuilding.
 
 ## Features
 
