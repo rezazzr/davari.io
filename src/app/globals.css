@@ -84,7 +84,7 @@ body {
 }
 
 .responsive-img,
-.project-report figure {
+.article-reader figure {
   max-width: min(600px, 100%);
   margin-inline: auto;
 }
@@ -95,25 +95,25 @@ body {
   border-radius: 0.5rem;
 }
 
-.project-report {
+.article-reader {
   container-type: inline-size;
   --report-link: #086345;
 }
 
-.dark .project-report {
+.dark .article-reader {
   --report-link: #64dca7;
 }
 
-.project-report a {
+.article-reader a {
   color: var(--report-link);
 }
 
-.project-report :is(a, summary, button):focus-visible {
+.article-reader :is(a, summary, button):focus-visible {
   outline: 3px solid var(--report-link);
   outline-offset: 3px;
 }
 
-.project-report .figure-viewer {
+.article-reader .figure-viewer {
   margin: auto;
   width: fit-content;
   max-width: min(94vw, 90rem);
@@ -144,39 +144,133 @@ body {
   text-decoration: underline;
 }
 
-.project-report .prose details {
+.figure-viewer button { color: var(--color-text); }
+
+.viewer-caption {
+  max-width: 70ch;
+  margin-inline: auto;
+  line-height: 1.5;
+}
+
+.diagram-plate img, img.diagram-plate {
+  background-color: #fafafa;
+}
+
+.figure-invitation {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+  text-decoration: underline;
+}
+
+.figure-invitation img { display: none; }
+@container (min-width: 44rem) {
+  .figure-invitation img { display: block; width: 4.5rem; border-radius: 0.3rem; }
+}
+
+.reported-result, .source-note {
+  margin-block: 1.5rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--report-link);
+}
+.reported-result span, .source-note strong { display: block; font-weight: 600; }
+.reported-result strong { display: block; font-size: 1.65rem; line-height: 1.3; }
+.source-note { border-color: var(--color-text-muted); }
+
+.article-reader .reading-tool {
+  border-radius: 0.4rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--color-surface);
+}
+.reading-tool-body { margin-block-start: 0.75rem; }
+.reading-tool-body > :last-child { margin-block-end: 0; }
+.reading-tool .reading-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin-block: 0.75rem;
+}
+.reading-columns > * { min-width: 0; }
+.reading-tool .frame-pair {
+  max-width: 32rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.reading-plate strong { display: block; margin-block-end: 0.4rem; }
+.article-reader .reading-plate :is(img, svg) {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto 0.45rem;
+  height: auto;
+}
+.reading-plate svg { width: 100%; }
+.reading-tool .single-plate { max-width: 38rem; }
+.reading-tool .clue-panel { max-width: 17rem; margin-block: 0.75rem; }
+.reading-tool :is(button, select) {
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-text-muted);
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.35rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+}
+.reading-tool button:disabled { opacity: 0.5; }
+.reading-choice, .reading-steps, .reading-buttons, .weight-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block: 0.6rem;
+}
+.reading-steps { display: grid; grid-template-columns: auto minmax(0, 12rem) auto; justify-content: start; }
+.reading-steps label { display: grid; min-width: 0; }
+.reading-steps input { width: 100%; min-width: 0; min-height: 2rem; }
+.weight-row meter { width: min(12rem, 45%); }
+.article-reader .memory-row {
+  display: flex;
+  list-style: none;
+  gap: 0.3rem;
+  padding: 0;
+}
+.memory-row li { padding: 0.35rem 0.65rem; border: 1px solid currentColor; }
+.memory-row [data-active="true"] { color: var(--report-link); font-weight: bold; border-width: 3px; }
+.article-reader .reading-tool :focus-visible { outline: 3px solid var(--report-link); outline-offset: 3px; }
+
+.article-reader .prose details {
   margin-block: 1rem;
   border-inline-start: 2px solid var(--report-link);
   padding-inline-start: 0.8rem;
 }
 
-.project-report summary {
+.article-reader summary {
   cursor: pointer;
 }
 
-.project-report .prose caption {
+.article-reader .prose caption {
   text-align: start;
   font-weight: 600;
   margin-block-end: 0.5rem;
 }
 
-.project-report .prose table {
+.article-reader .prose table {
   font-variant-numeric: tabular-nums;
 }
 
-.project-report .prose [scope="row"] { text-align: start; }
-.project-report .prose [align="right"] { text-align: end; }
+.article-reader .prose [scope="row"] { text-align: start; }
+.article-reader .prose [align="right"] { text-align: end; }
 
-.project-report mark {
+.article-reader mark {
   @apply bg-amber-100 text-inherit dark:bg-amber-950;
 }
 
-.project-report li:has(> .update-label) {
+.article-reader li:has(> .update-label) {
   border-inline-start: 3px solid var(--report-link);
   padding-inline-start: 0.6rem;
 }
 
-.project-report .update-label {
+.article-reader .update-label {
   display: block;
   font-weight: 600;
 }
@@ -195,19 +289,19 @@ body {
 .report-sweep { max-width: 53.125rem; }
 .report-pair { max-width: 72rem; }
 
-.project-report :is(.report-pair, .report-sweep, .report-storyboard) figure {
+.article-reader :is(.report-pair, .report-sweep, .report-storyboard) figure {
   margin: 0;
   min-width: 0;
 }
 
-.project-report :is(.report-pair, .report-sweep, .report-storyboard, #future-occupancy-grid) figcaption {
+.article-reader :is(.report-pair, .report-sweep, .report-storyboard, #future-occupancy-grid) figcaption {
   margin: 0.35rem 0;
   text-align: center;
   font-weight: 600;
 }
 
 .report-storyboard > div { min-width: 0; }
-.project-report .report-storyboard pre { margin-block: 0.5rem; }
+.article-reader .report-storyboard pre { margin-block: 0.5rem; }
 
 @container (min-width: 42rem) {
   .report-sweep { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -220,21 +314,21 @@ body {
 
 @container (max-width: 30rem) {
   .report-storyboard { gap: 0.5rem; }
-  .project-report .report-storyboard pre { padding: 0.4rem; }
-  .project-report .stack-table :is(table, tbody, tr, td, th) { display: block; }
-  .project-report .stack-table thead { @apply sr-only; }
-  .project-report .stack-table td::before {
+  .article-reader .report-storyboard pre { padding: 0.4rem; }
+  .article-reader .stack-table :is(table, tbody, tr, td, th) { display: block; }
+  .article-reader .stack-table thead { @apply sr-only; }
+  .article-reader .stack-table td::before {
     content: attr(data-label) ": ";
     font-weight: 600;
   }
-  .project-report .stack-table tbody tr { margin-block: 0.75rem; }
+  .article-reader .stack-table tbody tr { margin-block: 0.75rem; }
 }
 
-.project-report code {
+.article-reader code {
   overflow-wrap: anywhere;
 }
 
-.project-report pre {
+.article-reader pre {
   white-space: pre-wrap;
   overflow: visible;
 }
@@ -264,66 +358,67 @@ body {
   @apply text-slate-600 dark:text-slate-400;
 }
 
-.project-report .katex-display > .katex {
+.article-reader .katex-display > .katex {
   white-space: normal;
 }
 
 /* Leave room for the overhang of KaTeX's equation numbers. */
-.project-report .katex-display > .katex > .katex-html > .tag {
+.article-reader .katex-display > .katex > .katex-html > .tag {
   right: 0.25em;
 }
 
-.project-report .equation-system .katex-display {
+.article-reader .equation-system .katex-display {
   margin-block: 0.4em;
 }
 
-.project-report figure > a {
+.article-reader figure > a {
   display: block;
   cursor: zoom-in;
 }
 
-.project-report figure img {
+.article-reader figure img {
   margin-block: 0;
 }
 
-.project-report figcaption p {
+.article-reader figcaption p {
   margin-block: 0;
 }
 
 @container (max-width: 36rem) {
-  .project-report .katex-display {
+  .article-reader .katex-display {
     font-size: clamp(0.85rem, 3.8cqi, 1rem);
   }
 
-  .project-report .katex-display > .katex > .katex-html > .tag {
+  .article-reader .katex-display > .katex > .katex-html > .tag {
     position: static;
     margin-inline-start: 0.5em;
   }
 
-  .project-report table {
+  .article-reader table {
     overflow-wrap: anywhere;
   }
 
-  .project-report .parameter-table table {
+  .article-reader .parameter-table table {
     table-layout: fixed;
   }
 
-  .project-report .report-table :is(th, td) {
+  .article-reader .report-table :is(th, td) {
     padding-inline: 0.3rem;
   }
 }
 
 @media (width < 48rem) {
-  .project-report [id] {
+  .article-reader [id] {
     scroll-margin-top: 5rem;
   }
 }
 
 @media print {
-  .project-report .figure-viewer, .figure-viewer::backdrop { display: none; }
-  .project-report .prose details::details-content { content-visibility: visible; }
-  .project-report article { break-inside: auto; }
-  .project-report figure { break-inside: avoid; }
+  .reading-tool, .figure-invitation, [data-reading-tool] { display: none !important; }
+  .article-reader .figure-viewer, .figure-viewer::backdrop { display: none; }
+  .article-reader .prose details::details-content { content-visibility: visible; }
+  .article-reader article { break-inside: auto; }
+  .article-reader figure { break-inside: avoid; }
   body {
     background: white !important;
     color: black !important;

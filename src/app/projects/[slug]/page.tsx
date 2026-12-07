@@ -5,7 +5,8 @@ import matter from "gray-matter";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import MarkdownArticle from "@/components/MarkdownArticle";
-import ReportReader from "@/components/ReportReader";
+import ArticleReader from "@/components/ArticleReader";
+import Image from "next/image";
 import { projects } from "@/data/projects";
 import { renderReportMarkdown } from "@/lib/markdown";
 import { createPageMetadata } from "@/lib/metadata";
@@ -39,12 +40,18 @@ export default async function ProjectReportPage({ params }: ReportPageProps) {
   const { slug } = await params;
   const { title, description, content } = await getReport(slug);
   return (
-    <ReportReader key={slug}>
-      <MarkdownArticle title={title} lead={description} contentHtml={await renderReportMarkdown(content)}>
+    <ArticleReader key={slug}>
+      <MarkdownArticle title={title} lead={description} contentHtml={await renderReportMarkdown(content)}
+        invitation={slug === "neural-turing-machines" && (
+          <a className="figure-invitation" href="#figure-4">
+            <Image src="/assets/img/reports/neural-turing-machines/figure-04.webp" alt="" width={100} height={75} loading="lazy" />
+            Inspect the copy task
+          </a>
+        )}>
         <Link className="mt-3 inline-block text-sm text-primary hover:underline" href="/projects">
           All projects
         </Link>
       </MarkdownArticle>
-    </ReportReader>
+    </ArticleReader>
   );
 }

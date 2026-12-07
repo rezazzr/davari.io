@@ -44,9 +44,10 @@ interface MarkdownArticleProps {
   contentHtml: string;
   children: ReactNode;
   lead?: string;
+  invitation?: ReactNode;
 }
 
-export default function MarkdownArticle({ title, contentHtml, children, lead }: MarkdownArticleProps) {
+export default function MarkdownArticle({ title, contentHtml, children, lead, invitation }: MarkdownArticleProps) {
   const { html, toc } = extractTableOfContents(contentHtml);
   const [opening, body] = html.split("<!-- contents -->");
 
@@ -56,7 +57,10 @@ export default function MarkdownArticle({ title, contentHtml, children, lead }: 
         <h1 className="text-3xl font-bold">{title}</h1>
         {children}
         {lead && body === undefined && (
-          <p className="mt-4 border-l-4 border-primary/40 pl-4">{lead}</p>
+          <div className="mt-4 flex flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-6">
+            <p className="border-l-4 border-primary/40 pl-4">{lead}</p>
+            {invitation}
+          </div>
         )}
       </header>
       {body !== undefined && <div className="prose mb-6 max-w-none dark:prose-invert" dangerouslySetInnerHTML={{ __html: opening }} />}
