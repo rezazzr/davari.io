@@ -74,6 +74,8 @@ for Team 2 all the non-terminal states have a reward of zero. The terminal state
 | **4** | 0.8 |
 | **6** | 0.6 |
 
+<div id="last-hit" data-reading-tool="cricket-shot"></div>
+
 <div class="report-table stack-table">
 
 **What each agent knows and earns**
@@ -569,6 +571,8 @@ increase in performance may not be significant.
 </figure>
 
 ## 4 Discussion
+
+For a related use of sampled transitions in different environments, [follow the kernel construction for CartPole and Acrobot](/projects/kernel-based-reinforcement-learning#1-function-development). Those tests use a Gaussian kernel rather than the cricket experiment's selected additive chi-square kernel.
 
 In case of agent 1, as seen from the results in [section [3.1]](#31-results-for-agent-1) uphold the claims made about double
 Q-learning improving upon Q-learning, and double weighted Q-learning improving on both double

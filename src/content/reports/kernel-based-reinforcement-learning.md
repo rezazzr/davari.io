@@ -47,6 +47,8 @@ $$
 
 The value of $\sigma$ is specified via the argument `bandwidth`. The parameter $(S)$ is the set of points we are considering to find the kernel values of $(x)$ with. Once, these values are obtained using the above formula, we will normalize them by the sum of all such values. Note that in this method the nearest neighbors of $(x)$ will obtain a heavier weight in comparison to the neighbors with greater distance.
 
+<div id="compare-bandwidth" data-reading-tool="kernel-weights"></div>
+
 ### 1.2 Value iteration update rule
 To implement equation $(5)$ of [Ormoneit and Sen (2002)](https://doi.org/10.1023/A:1017928328829), we first form the tensor $\Theta$. Two functions divide the work:
 
@@ -427,7 +429,7 @@ WARN: gym.spaces.Box autodetected dtype as <class 'numpy.float32'>. Please provi
 
 </details>
 
-<p id="acrobot-reading-note"><strong>How to read the Acrobot result.</strong> The archived axis says “Average Time Before The Pendulum Falls”, the wording from CartPole. Here the code measures steps to the Acrobot goal, averaging only trials that finish within 2,000 steps. If none finish, it returns zero. Zero is not an exceptionally fast success.</p>
+<div id="acrobot-reading-note" class="source-note"><strong>Source note: Acrobot scoring</strong> The archived axis says “Average Time Before The Pendulum Falls”, the wording from CartPole. Here the code measures steps to the Acrobot goal, averaging only trials that finish within 2,000 steps. If none finish, it returns zero. Zero is not an exceptionally fast success.</div>
 
 The displayed sweep fixes bandwidth at **0.05** and tests γ values of **0.55, 0.6 and 0.65**, with 5,000 sampled transitions per action. The discussion of 10,000 samples below describes a separate observation, not a series in this figure.
 
@@ -446,6 +448,8 @@ We observed that by increasing the number of sample transition per action, while
 A better approach perhaps, would have been sampling the space with an algorithm capable of reaching the objective state. That would have allowed us to decrease the number of needed samples.
 
 In conclusion we would like to one more time mention that this task was much more complex in comparison to the first task we tackled. The complexity of the task makes random sampling/observation of the environment very ineffective leading to less effective algorithm.
+
+[Back to the Acrobot policy test and stopping rule](#2221-test-of-the-policy-on-acrobot-problem).
 
 ## References
 

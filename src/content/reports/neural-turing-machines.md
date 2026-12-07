@@ -243,6 +243,8 @@ def gen_shift_tensor(leng, n_shifts):
 
 The change is made on the third line: we pass $0$ as the second argument to the range function. This will only allow the positive numbers for the shift, which are only the forward shifts.
 
+<div id="try-memory-shifts" data-reading-tool="memory-shift"></div>
+
 ## 3. Discussion
 We have trained $3$ models for the **Copy Task** (LSTM, Forward-NTM, LSTM-NTM). In this section we aim to address the difficulties we have encountered during this process and provide some analysis of the observed values.
 

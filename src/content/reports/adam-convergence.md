@@ -157,6 +157,15 @@ $$
 
 The rare $1010x$ branch (probability 0.01) determines the direction of the expected gradient. The target is −1; [Figure 2(a)](#figure-2) shows where each optimizer went in this example.
 
+<details id="expected-slope"><summary>Reveal the two contributions to the expected slope</summary>
+
+- Common branch: `0.99 × (−10) = −9.9`.
+- Rare branch: `0.01 × 1010 = +10.1`.
+
+The sum is **+0.2**, so the minimum of the expected linear loss on the stated interval is at **−1**. This is an expectation from equation 1, not a recorded batch or an optimizer trajectory.
+
+</details>
+
 With $\mathcal{F}=[-1,1]$, the optimal solution is $x=-1$ and hence we expect that
 our optimization methods converge to $x=-1$. however, as we can see in part (a) of the [Figure 2](#figure-2), the ADAM
 method fails to converge to $-1$ and instead converges to the suboptimal solution of $x=1$. As mentioned in
@@ -201,14 +210,18 @@ converge to the same value in some cases.
 <figcaption>Figure 2: (a): Loss comparison between ADAM and AMSGRAD for the synthetic case (b): Loss comparison between ADAM and AMSGRAD for logistic regression on MNIST (c): Loss comparison between ADAM and AMSGRAD for neural network on MNIST (d): Loss comparison between ADAM and AMSGRAD for VAE on celebA data set</figcaption>
 </figure>
 
+<div id="experiment-panels" data-reading-tool="adam-panels"></div>
+
 **How to read Figure 2**
 
 | Panel | Experiment | What was tested |
 | --- | --- | --- |
-| **(a)** | Synthetic case | Reproduction: convergence under a rare informative gradient. |
-| **(b)** | Logistic regression on MNIST | Reproduction: loss in the convex setting. |
-| **(c)** | Neural network on MNIST | Reproduction: loss in the nonconvex setting. |
-| **(d)** | VAE on CelebA | Our extension: AMSGRAD has lower loss over the plotted run, but the losses may approach the same value. |
+| **<a href="#figure-2" data-tool-target="adam-panels" data-choice="a">(a)</a>** | Synthetic case | Reproduction: convergence under a rare informative gradient. |
+| **<a href="#figure-2" data-tool-target="adam-panels" data-choice="b">(b)</a>** | Logistic regression on MNIST | Reproduction: loss in the convex setting. |
+| **<a href="#figure-2" data-tool-target="adam-panels" data-choice="c">(c)</a>** | Neural network on MNIST | Reproduction: loss in the nonconvex setting. |
+| **<a href="#figure-2" data-tool-target="adam-panels" data-choice="d">(d)</a>** | VAE on CelebA | Our extension: AMSGRAD has lower loss over the plotted run, but the losses may approach the same value. |
+
+For the design behind the VAE extension, [the VAE report uses the same encoder and decoder diagram](/projects/variational-auto-encoders#figure-1) and explains the training conditions.
 
 ## 3 Discussion
 
