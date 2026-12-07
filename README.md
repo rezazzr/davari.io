@@ -16,10 +16,10 @@ Personal portfolio and blog site built with [Next.js](https://nextjs.org) and de
 src/
 ├── app/              # Next.js pages
 ├── components/       # Reusable React components
-├── content/          # MDX blog posts
+├── content/posts/    # MDX blog posts
+├── content/reports/  # Markdown project reports
 ├── data/             # Structured data (YAML → TypeScript)
-├── lib/              # Utilities (posts, table of contents)
-└── content/posts/    # Blog posts
+└── lib/              # Shared Markdown rendering, posts and table of contents
 public/
 ├── assets/img/       # Images and media
 └── CNAME            # Custom domain
@@ -38,7 +38,7 @@ npm run dev          # Start dev server at http://localhost:3000
 
 ```bash
 npm run build         # Generate static export to `out/`
-npm run start         # Preview production build
+npm exec --yes --package=serve@14 -- serve out --listen tcp://127.0.0.1:3000
 ```
 
 Push to `master` branch to trigger automatic GitHub Actions deployment to GitHub Pages.
@@ -51,6 +51,39 @@ Push to `master` branch to trigger automatic GitHub Actions deployment to GitHub
 - Interactive charts (Chart.js)
 - Timeline components for experience/education
 - Table of contents for blog posts
+
+## Project reports
+
+All eight entries on [Projects](./src/data/projects.ts) open local articles at
+`/projects/<reportSlug>`. Each uses the same Markdown, KaTeX, typography and linked table
+of contents as a blog post, without appearing in the blog feed. The original three
+PDFs are archived in [docs/source-reports/](./docs/source-reports/), outside the
+published site. The other five reports include their notebooks' code and saved outputs.
+
+To add a report, set `reportSlug` and add a [Markdown file](./src/content/reports/)
+of the same name with `title` and `description` front matter. Use numbered references
+with linked titles, as in the blog. Store WebP figures under
+[public/assets/img/reports/](./public/assets/img/reports/); use the `responsive-img`
+class, explicit dimensions, and a smaller `srcset` candidate for large figures.
+Keep the native-resolution WebP as the figure's anchor. The report viewer
+enhances it with a keyboard accessible dialog; the link also works without
+JavaScript. Give each figure a `figcaption`, using short labels within galleries.
+
+For blog posts and project reports, label code fences `python`, `pseudocode`, or
+`bibtex` for build-time syntax highlighting in both themes. Use `text` for saved
+output or prose examples; unlabelled blocks and inline code also remain plain.
+For an annotated listing, use fence metadata such as `python focus=3` to mark a
+source line without adding characters to copied code. Put a standalone bold
+caption immediately above each report table. Bold a body cell only when it is
+the row header; use GFM alignment markers for numeric columns. Setup cells and
+mechanical logs may use native `details`, with the complete original fence inside.
+Follow the [editorial style rule](./AGENTS.md) when writing
+or revising prose, including captions and output labels.
+
+See the [conversion and evaluation report](./docs/project-report-evaluation.md) for the
+source inventory, fidelity checks and visual inspection results.
+The [implementation summary](./docs/report-readability-changes.md) lists the
+42 approved editorial changes and the measured before and after results.
 
 ## Mobile Optimizations
 

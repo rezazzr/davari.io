@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Look closer | Three reading concepts</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f7f8f6; --surface: #fff; --ink: #172d28; --muted: #465e56;
+      --accent: #096348; --tint: #e6f4ec; --rule: #baccc2; --focus: #7045ac;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #101c20; --surface: #19292c; --ink: #eef6f1; --muted: #c1d1c9;
+        --accent: #95e9bf; --tint: #243f37; --rule: #546962; --focus: #d3b2ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 70rem; margin: auto; padding: 2rem clamp(1rem, 3vw, 2.5rem) 4rem; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2 { font-family: ui-serif, Georgia, serif; line-height: 1.12; }
+    h1 { margin-block: .4rem .7rem; font-size: clamp(2.4rem, 5vw, 4rem); }
+    h2 { margin-block: .35rem .6rem; font-size: clamp(1.7rem, 3vw, 2.4rem); }
+    p { max-width: 72ch; }
+    a { color: var(--accent); text-underline-offset: .16em; }
+    :is(a, button, select, input):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .kicker { font: 650 .8rem/1.5 system-ui, sans-serif; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; margin-top: 1rem; }
+    section { scroll-margin-block: .8rem; margin-top: 2rem; padding: clamp(1rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--rule); border-radius: .85rem; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-block: 1rem; }
+    .controls label, .controls output { font-weight: 650; }
+    button, select { font: inherit; background: var(--tint); color: var(--ink); padding: .5rem .85rem; border: 1px solid var(--rule); border-radius: .45rem; cursor: pointer; min-height: 44px; }
+    input[type=range] { inline-size: min(16rem, 100%); min-height: 44px; accent-color: var(--accent); }
+    .method-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .method-grid img, .strip { display: block; width: 100%; height: auto; border-radius: .35rem; }
+    .method-grid img { aspect-ratio: auto 493 / 359; }
+    figcaption { margin-block: .35rem; font-weight: 650; }
+    .method-grid a { display: inline-block; padding-block: .35rem; }
+    .note { border-inline-start: 3px solid var(--rule); padding-inline-start: .8rem; margin-block: 1rem; font-size: .95rem; color: var(--muted); }
+    .source { margin-top: 1rem; font-size: .95rem; }
+    .frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; max-width: 32rem; }
+    .crop { position: relative; overflow: hidden; background: white; }
+    .crop img { display: block; position: absolute; max-width: none; height: auto; }
+    .overview { max-width: 32rem; margin-top: .75rem; }
+    .overview summary { cursor: pointer; color: var(--accent); text-decoration: underline; }
+    .overview img { margin-top: .5rem; }
+    .clue { max-width: 21.75rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 44rem) {
+      .method-grid { grid-template-columns: 1fr; gap: .85rem; }
+      .method-grid figure { max-width: 30rem; }
+    }
+    @media print {
+      nav, .controls { display: none; }
+      main { padding: 0; }
+      section { border: 0; padding: 0; }
+      figure { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Editorial review · Round two</p>
+    <h1>Look closer.</h1>
+    <p>Three optional ways to read the existing evidence. These are review samples, not changes to the articles. Nothing is retrained, generated or scored.</p>
+    <nav aria-label="Review samples">
+      <a href="#policy">E01 · Compare methods</a>
+      <a href="#frames">E02 · Follow a frame</a>
+      <a href="#clues">E03 · Reveal the clues</a>
+    </nav>
+  </header>
+  <noscript><p class="note">The controls need JavaScript. The source links below open the complete, unchanged articles.</p></noscript>
+
+  <section id="policy" aria-labelledby="policy-title">
+    <p class="kicker">E01 · Policy Gradient Methods</p>
+    <h2 id="policy-title">Same discount factor. Three methods.</h2>
+    <p>Pick a recorded γ to bring the corresponding plots from all three galleries together.</p>
+    <div data-sample hidden>
+      <div class="controls">
+        <label for="gamma">Discount factor (γ)</label>
+        <select id="gamma">
+          <option>0.1</option><option>0.2</option><option>0.3</option>
+          <option>0.4</option><option>0.5</option><option selected>0.6</option>
+          <option>0.7</option><option>0.8</option><option>0.9</option>
+        </select>
+      </div>
+      <div class="method-grid" id="methods"></div>
+      <p class="note">Read each plot's own y-axis. The plotting cells accumulate runs without storing the division by the run count. The one-step update does not use λ. Compare the saved plots, not a new average or ranking.</p>
+      <p id="method-status" role="status"></p>
+    </div>
+    <p class="source"><a href="http://127.0.0.1:3000/projects/policy-gradient-methods#232-plots">Read the plotting note in the report</a></p>
+  </section>
+
+  <section id="frames" aria-labelledby="frames-title">
+    <p class="kicker">E02 · Variational Auto Encoders</p>
+    <h2 id="frames-title">Two paths between the same faces.</h2>
+    <p>Move one step at a time through the eleven columns in Figure 6. Compare the hair in the upper and lower rows at the same position.</p>
+    <div data-sample hidden>
+      <div class="controls">
+        <label for="frame">Saved frame</label>
+        <input id="frame" type="range" min="1" max="11" step="1" value="5">
+        <output id="frame-number" for="frame"></output>
+      </div>
+      <div class="frames">
+        <figure><figcaption>(a) Latent space</figcaption><div class="crop"><img id="latent" width="2834" height="850" loading="lazy" decoding="async" alt=""></div></figure>
+        <figure><figcaption>(b) Pixel blend</figcaption><div class="crop"><img id="pixels" width="2834" height="850" loading="lazy" decoding="async" alt=""></div></figure>
+      </div>
+      <p class="note">These are two crops from the original figure. The red circles are the author's annotations. The control never creates an intermediate face.</p>
+      <details class="overview"><summary>See all eleven positions in the original strip</summary><img class="strip" id="full-strip" width="600" height="180" loading="lazy" alt="The eleven saved frames in both rows, with red circles around the pixel-blend artifacts."></details>
+    </div>
+    <p class="source"><a href="http://127.0.0.1:3000/projects/variational-auto-encoders#figure-6">Open Figure 6 and its derivation</a></p>
+  </section>
+
+  <section id="clues" aria-labelledby="clues-title">
+    <p class="kicker">E03 · Attention Is All You Read</p>
+    <h2 id="clues-title">Where did you look first?</h2>
+    <p>Look at the covered part of the photograph. Which details helped you guess what was beneath it?</p>
+    <div data-sample hidden>
+      <div class="controls"><button id="reveal" type="button" aria-expanded="false" aria-controls="clue-answer">Show the author's clues</button></div>
+      <figure class="clue">
+        <div class="crop"><img id="taffy" width="800" height="350" loading="lazy" decoding="async" alt=""></div>
+        <figcaption id="panel-label"></figcaption>
+      </figure>
+      <p class="note" id="clue-answer" hidden>The fingers, the stick and the syrup on the snow help explain the guess. In the author's annotated panel, pink points to useful clues; gray marks details that did not help. These are human cues, not measured attention weights.</p>
+    </div>
+    <p class="source"><a href="http://127.0.0.1:3000/blog/attention-is-all-you-read#motivation">Read the original example and caption</a></p>
+  </section>
+</main>
+<script>
+  const live = "http://127.0.0.1:3000";
+  const assets = new URL(location.protocol === "file:" ? "../../public/assets/img/" : live + "/assets/img/", location.href);
+  const asset = name => new URL(name, assets).href;
+  const byId = id => document.getElementById(id);
+
+  const methods = ["Actor and critic traces", "Critic trace only", "No traces"];
+  const panels = methods.map(method => {
+    const fig = document.createElement("figure");
+    const label = document.createElement("figcaption");
+    label.textContent = method;
+    const img = document.createElement("img");
+    img.decoding = "async";
+    const link = document.createElement("a");
+    fig.append(label, img, link);
+    byId("methods").append(fig);
+    return {img, link};
+  });
+  function compare() {
+    const gamma = byId("gamma").value;
+    const figures = panels.map(({img, link}, i) => {
+      const number = i * 10 + Math.round(Number(gamma) * 10);
+      img.src = asset(`reports/policy-gradient-methods/figure-${String(number).padStart(2, "0")}.webp`);
+      img.alt = `${methods[i]} at γ = ${gamma}: recorded success curve and random-action baseline versus lambda.`;
+      link.href = `${live}/projects/policy-gradient-methods#figure-${number}`;
+      link.textContent = `Figure ${number} in the report`;
+      return number;
+    });
+    byId("method-status").textContent = `Showing γ = ${gamma}: figures ${figures.join(", ")}.`;
+  }
+  byId("gamma").addEventListener("change", compare);
+  compare();
+
+  // Change the visible source rectangle, never the source pixels.
+  function crop(img, x, y, w, h) {
+    img.parentElement.style.aspectRatio = `${w} / ${h}`;
+    img.style.width = `${100 * Number(img.getAttribute("width")) / w}%`;
+    img.style.left = `${-100 * x / w}%`;
+    img.style.top = `${-100 * y / h}%`;
+  }
+  const interpolation = "reports/variational-auto-encoders/interpolation";
+  for (const id of ["latent", "pixels"]) byId(id).src = asset(interpolation + ".webp");
+  byId("full-strip").src = asset(interpolation + "-600.webp");
+  const seams = [37, 291, 544, 798, 1052, 1305, 1559, 1812, 2066, 2320, 2573, 2827];
+  function setFrame() {
+    const n = byId("frame").valueAsNumber;
+    const x = seams[n - 1], w = seams[n] - x;
+    crop(byId("latent"), x, 128, w, 280);
+    crop(byId("pixels"), x - 12, 557, w, 280);
+    byId("latent").alt = `Saved latent-space frame ${n} of 11.`;
+    byId("pixels").alt = `Saved pixel-blend frame ${n} of 11.`;
+    byId("frame").setAttribute("aria-valuetext", `Frame ${n} of 11`);
+    byId("frame-number").value = `${n} of 11`;
+  }
+  byId("frame").addEventListener("input", setFrame);
+  setFrame();
+
+  byId("taffy").src = asset("attention_to_maple_syrup.webp");
+  function showClues(open) {
+    crop(byId("taffy"), open ? 452 : 0, 0, 348, 350);
+    byId("reveal").setAttribute("aria-expanded", String(open));
+    byId("reveal").textContent = open ? "Return to the masked panel" : "Show the author's clues";
+    byId("clue-answer").hidden = !open;
+    byId("panel-label").textContent = open ? "(b) The author's annotations" : "(a) The masked photograph";
+    byId("taffy").alt = open ? "Colored circles identify the fingers, stick and syrup and distinguish them from irrelevant details." : "A hand holds a stick over snow; a question mark covers the end of the stick.";
+  }
+  byId("reveal").addEventListener("click", () => showClues(byId("clue-answer").hidden));
+  showClues(false);
+  for (const sample of document.querySelectorAll("[data-sample]")) sample.hidden = false;
+</script>
+</body>
+</html>
