@@ -85,6 +85,20 @@ source inventory, fidelity checks and visual inspection results.
 The [implementation summary](./docs/report-readability-changes.md) lists the
 42 approved editorial changes and the measured before and after results.
 
+## Interactive reading
+
+The [round two release checklist](./docs/interactive-reading-release.md) covers the
+twenty additions to the reports and the Attention article. Saved plots and code
+remain in the static page. Optional inspectors load when opened, and worked
+examples are explicitly distinguished from recorded results. A link to an
+inspector's fragment opens it directly. The original article, figures and
+print content remain available without the inspectors.
+
+To run the reading regression tests, build and serve the export as above, then
+run `npx playwright-core install chromium` and `npm run test:reading`. If Chromium
+is already installed, set `CHROMIUM_PATH` to its executable instead. A different
+local preview origin can be selected with `READING_BASE_URL`.
+
 ## Mobile Optimizations
 
 - **Header overflow handling:** Job title abbreviates to "Sr." on mobile and scrolls smoothly with marquee animation when text exceeds container width

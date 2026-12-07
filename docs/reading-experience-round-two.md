@@ -1,6 +1,6 @@
 # Round two: let the reader explore the evidence
 
-**For approval only.** I reviewed the eight updated project reports and *Attention Is All You Read* at 1440 × 900 in light mode and 390 × 844 in dark mode. The [first round](./report-readability-changes.md) is the baseline. None of the ideas below has been applied to an article.
+**Approved and implemented.** This is the original review of the eight project reports and *Attention Is All You Read*. The [first round](./report-readability-changes.md) was the baseline. The [release checklist](./interactive-reading-release.md) links to the twenty additions in the articles themselves.
 
 The galleries already answer “What did this experiment show?” The next opportunity is to let someone ask one more question: **“What changes if I hold this one thing fixed?”** I would keep the author's explanations and give the reader a small instrument beside the evidence, not turn every report into a dashboard.
 
@@ -67,6 +67,6 @@ These are independent approvals, not prerequisites for the three previews.
 3. Do not add a numerical attention calculator yet. In the blog, the scaled dot product row of Table 1 and the later Transformer equation print different denominators. That deserves an author/source check before either expression drives a demonstration, not a silent editorial correction.
 4. No automatic playback, timed reveals, hover-only explanations or forced quizzes. Preserve the static reading order, existing anchors, source links, print material, keyboard access and a sensible no-JavaScript version. Load optional high-resolution material on demand rather than increasing every article's initial transfer.
 
-**Approval format:** `Approve E01, E02, E14 and E15. Pilot E03 after E14. Hold the rest.` Unmentioned IDs stay pending. Approval applies to the article behavior described, not a site-wide typography change or a rewrite.
+All twenty IDs were approved for the article behavior described, not a site-wide typography change or a rewrite.
 
 **Preview notes:** The review sheet was tested at 320, 390 and 1440 CSS pixels. All 27 gamma-to-figure mappings, all eleven paired frame positions and both masked/annotated states were checked with keyboard controls. The original article links remain available without JavaScript. For local review, leave the [site preview](http://127.0.0.1:3000/projects) running and open the [separate review preview](http://127.0.0.1:4173/). To restart only the latter from the repository root, run `python3 -m http.server 4173 --bind 127.0.0.1 --directory docs/reading-concepts`.
