@@ -11,9 +11,9 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project, priority = false }: ProjectCardProps) {
   return (
-    <SurfaceCard className="p-6">
-      <div className="flex flex-col gap-6 md:flex-row">
-        <div className="shrink-0 md:w-48">
+    <SurfaceCard className="@container p-6">
+      <div className="flex flex-col gap-6 @xl:flex-row">
+        <div className="shrink-0 @xl:w-48">
           <MediaVisual
             src={`/assets/img/${project.visual}`}
             alt={project.name}
@@ -25,14 +25,14 @@ export default function ProjectCard({ project, priority = false }: ProjectCardPr
           />
         </div>
 
-        <div className="flex-1">
+        <div className="min-w-0 flex-1 wrap-anywhere">
           <h3 className="text-lg font-semibold">{project.name}</h3>
           <div
             className="mt-2 text-sm leading-relaxed text-text-muted [&_a]:text-primary [&_a]:underline [&_li]:ml-4 [&_li]:list-decimal [&_ol]:mt-1"
             dangerouslySetInnerHTML={{ __html: project.descr }}
           />
 
-          <div className="mt-4 flex gap-3">
+          <div className="mt-4 flex flex-wrap gap-3">
             {project.github && (
               <a
                 href={project.github}

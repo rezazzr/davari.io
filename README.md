@@ -106,6 +106,8 @@ local preview origin can be selected with `READING_BASE_URL`.
 
 ## Mobile Optimizations
 
+- Project cards place the thumbnail above the description when the card is narrow
+  and beside it when there is room. The GitHub and Report links wrap as needed.
 - **Publication cards:** The figure sits beside the publication details on wide cards and above them on narrow cards. Abstract and Cite each open across the full card width below both. BibTeX wraps, with Copy on its own row.
 - **Header overflow handling:** Job title abbreviates to "Sr." on mobile and scrolls smoothly with marquee animation when text exceeds container width
 - **Radar chart responsiveness:** Skill labels scale down from 12px to 10px on narrow screens (<400px width) to prevent overlap

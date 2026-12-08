@@ -53,6 +53,35 @@ test("the home page gives About a full row and keeps the mobile reading order", 
   }
 });
 
+test("project cards keep their descriptions and action links inside the card padding", async t => {
+  const page = await article(t, "/projects");
+  const cards = page.locator("main .rounded-xl");
+  await cards.first().waitFor();
+  for (const [width, stacked] of [[768, true], [783, true], [320, true], [767, false], [1280, false]]) {
+    await page.setViewportSize({ width, height: 649 });
+    const layouts = await cards.evaluateAll(async cards => {
+      await new Promise(requestAnimationFrame);
+      return cards.map(card => {
+        const inner = card.firstElementChild.getBoundingClientRect();
+        const heading = card.querySelector("h3");
+        const media = card.querySelector("img, video").getBoundingClientRect();
+        const details = document.createRange();
+        details.selectNodeContents(heading.parentElement);
+        const bounds = details.getBoundingClientRect();
+        return {
+          title: heading.textContent,
+          fits: bounds.left >= inner.left - 1 && bounds.right <= inner.right + 1,
+          stacked: heading.getBoundingClientRect().top >= media.bottom - 1,
+        };
+      });
+    });
+    for (const layout of layouts) {
+      assert.ok(layout.fits, `${layout.title}: text or links outside the padding at ${width}px`);
+      assert.equal(layout.stacked, stacked, `${layout.title}: thumbnail placement at ${width}px`);
+    }
+  }
+});
+
 test("expanded publication citations wrap inside their cards and leave Copy accessible", async t => {
   const page = await article(t, "/publication", { viewport: { width: 1032, height: 900 } });
   for (const title of [/^Model breadcrumbs:/, /^Reliability of CKA/]) {
