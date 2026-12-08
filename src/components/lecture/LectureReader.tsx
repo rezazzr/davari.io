@@ -48,11 +48,16 @@ function setStep(container: HTMLElement, value: number, scroll = false) {
     const previous = button("previous");
     const next = button("next");
     const all = button("all");
+    const focused = document.activeElement;
     if (previous) previous.disabled = step <= 1;
     if (next) next.disabled = step >= last;
     if (all) all.disabled = step >= last;
     const status = controls.querySelector(".lecture-step-status");
     if (status) status.textContent = `Step ${step} of ${last}`;
+    // A button that disables itself would drop keyboard focus to the page, so hand it to the other direction.
+    if (focused instanceof HTMLButtonElement && focused.disabled && controls.contains(focused)) {
+      [next, previous].find(candidate => candidate && !candidate.disabled)?.focus();
+    }
   }
   if (scroll && firstNew) {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

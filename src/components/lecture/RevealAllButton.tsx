@@ -23,7 +23,6 @@ export default function RevealAllButton() {
     <button
       type="button"
       hidden={!ready}
-      aria-pressed={open}
       onClick={toggle}
       className={cx(controlBase, controlVariants.primary)}
     >
