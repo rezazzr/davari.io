@@ -7,6 +7,7 @@ export const routes = {
   project: (slug: string) => `/projects/${slug}`,
   teaching: "/teaching",
   course: (slug: string) => `/teaching/${slug}`,
+  lecture: (course: string, lecture: string) => `/teaching/${course}/${lecture}`,
   faq: "/faq",
   year: (year: number) => `year-${year}`,
 } as const;

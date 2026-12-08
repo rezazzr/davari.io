@@ -27,7 +27,7 @@ export default function TeachingPage() {
               >
                 <h3 className="font-semibold text-primary">{course.name}</h3>
                 <p className="mt-1 text-sm text-text-muted">
-                  {course.university} &middot; {course.term}
+                  {course.university} &middot; {course.term} &middot; {course.lectures.length} lectures
                 </p>
               </Link>
             </SurfaceCard>
