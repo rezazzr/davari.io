@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint src tests",
+    "typecheck": "tsc --noEmit",
     "test:reading": "node --test tests/reading-tools.test.mjs"
   },
   "dependencies": {

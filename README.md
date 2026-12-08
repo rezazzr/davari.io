@@ -8,7 +8,7 @@ Personal portfolio and blog site built with [Next.js](https://nextjs.org) and de
 - **Styling:** Tailwind CSS 4
 - **Content:** MDX for blog posts
 - **Markup:** Markdown + LaTeX support via remark/rehype
-- **Deployment:** GitHub Actions → GitHub Pages (static export)
+- **Deployment:** GitHub Actions and GitHub Pages (static export)
 
 ## Project Structure
 
@@ -18,8 +18,8 @@ src/
 ├── components/       # Reusable React components
 ├── content/posts/    # MDX blog posts
 ├── content/reports/  # Markdown project reports
-├── data/             # Structured data (YAML → TypeScript)
-└── lib/              # Shared Markdown rendering, posts and table of contents
+├── data/             # Typed, shared content
+└── lib/              # Content repositories, rendering, metadata and shared utilities
 public/
 ├── assets/img/       # Images and media
 └── CNAME            # Custom domain
@@ -50,7 +50,7 @@ workflow run to retry without rebuilding.
 - Responsive home page built with Tailwind CSS. On wide screens, About spans both columns beneath the portrait and Skills, with Career and Education side by side below it. On phones, About follows the portrait.
 - Dark/light theme toggle
 - Blog with syntax highlighting and LaTeX rendering
-- Interactive charts (Chart.js)
+- Responsive skills radar chart rendered with SVG
 - Timeline components for experience/education
 - Table of contents for blog posts
 
