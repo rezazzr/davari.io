@@ -25,7 +25,7 @@ export default function TeachingPage() {
                 href={routes.course(course.slug)}
                 className="block p-6"
               >
-                <h3 className="font-semibold text-primary">{course.name}</h3>
+                <h2 className="font-semibold text-primary">{course.name}</h2>
                 <p className="mt-1 text-sm text-text-muted">
                   {course.university} &middot; {course.term} &middot; {course.lectures.length} lectures
                 </p>

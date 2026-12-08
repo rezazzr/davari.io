@@ -6,6 +6,8 @@ import {
 } from "@/components/CourseDetails";
 import PageHeader from "@/components/PageHeader";
 import { courses, getCourseBySlug } from "@/data/courses";
+import { createPageMetadata } from "@/lib/metadata";
+import { routes } from "@/lib/routes";
 
 export const dynamicParams = false;
 
@@ -21,7 +23,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const course = getCourseBySlug(slug);
   if (!course) notFound();
-  return { title: course.name };
+  return createPageMetadata({
+    title: course.name,
+    description: `${course.lectures.length} interactive tutorial lectures from ${course.name}, ${course.university}, ${course.term}.`,
+    path: routes.course(course.slug),
+  });
 }
 
 export default async function CoursePage({ params }: CoursePageProps) {
@@ -31,11 +37,13 @@ export default async function CoursePage({ params }: CoursePageProps) {
 
   return (
     <div>
-      <PageHeader title={course.name} />
+      <PageHeader title={course.name}>
+        {course.university} &middot; {course.term} &middot; {course.lectures.length} lectures
+      </PageHeader>
+      <CourseResources course={course} />
       <SubmissionInstructions
         hasProgrammingAssignments={course.hasProgrammingAssignments}
       />
-      <CourseResources course={course} />
     </div>
   );
 }
