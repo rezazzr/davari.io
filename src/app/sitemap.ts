@@ -20,7 +20,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     routes.projects,
     ...projects.map(({ reportSlug }) => routes.project(reportSlug)),
     routes.teaching,
-    ...courses.map((course) => routes.course(course.slug)),
+    ...courses.flatMap((course) => [
+      routes.course(course.slug),
+      ...course.lectures.map((lecture) => routes.lecture(course.slug, lecture.slug)),
+    ]),
     routes.faq,
   ].map((route) => ({
     url: `${siteConfig.url}${route}`,

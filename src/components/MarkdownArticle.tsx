@@ -45,15 +45,17 @@ interface MarkdownArticleProps {
   children?: ReactNode;
   lead?: string;
   invitation?: ReactNode;
+  eyebrow?: ReactNode;
 }
 
-export default function MarkdownArticle({ title, contentHtml, children, lead, invitation }: MarkdownArticleProps) {
+export default function MarkdownArticle({ title, contentHtml, children, lead, invitation, eyebrow }: MarkdownArticleProps) {
   const { html, toc } = extractTableOfContents(contentHtml);
   const [opening, body] = html.split("<!-- contents -->");
 
   return (
     <article>
       <header className="mb-8">
+        {eyebrow}
         <h1 className="text-3xl font-bold">{title}</h1>
         {children}
         {lead && body === undefined && (
