@@ -57,20 +57,23 @@ test("project cards keep their descriptions and action links inside the card pad
   const page = await article(t, "/projects");
   const cards = page.locator("main .rounded-xl");
   await cards.first().waitFor();
-  for (const [width, stacked] of [[768, true], [783, true], [320, true], [767, false], [1280, false]]) {
+  for (const [width, stacked] of [[768, false], [782, false], [320, true], [767, false], [1280, false]]) {
     await page.setViewportSize({ width, height: 649 });
     const layouts = await cards.evaluateAll(async cards => {
-      await new Promise(requestAnimationFrame);
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       return cards.map(card => {
-        const inner = card.firstElementChild.getBoundingClientRect();
+        const box = card.getBoundingClientRect();
+        const style = getComputedStyle(card);
+        const left = box.left + card.clientLeft + parseFloat(style.paddingLeft);
+        const right = box.left + card.clientLeft + card.clientWidth - parseFloat(style.paddingRight);
         const heading = card.querySelector("h3");
         const media = card.querySelector("img, video").getBoundingClientRect();
         const details = document.createRange();
-        details.selectNodeContents(heading.parentElement);
+        details.selectNodeContents(card);
         const bounds = details.getBoundingClientRect();
         return {
           title: heading.textContent,
-          fits: bounds.left >= inner.left - 1 && bounds.right <= inner.right + 1,
+          fits: bounds.left >= left - 1 && bounds.right <= right + 1,
           stacked: heading.getBoundingClientRect().top >= media.bottom - 1,
         };
       });
@@ -79,6 +82,28 @@ test("project cards keep their descriptions and action links inside the card pad
       assert.ok(layout.fits, `${layout.title}: text or links outside the padding at ${width}px`);
       assert.equal(layout.stacked, stacked, `${layout.title}: thumbnail placement at ${width}px`);
     }
+  }
+});
+
+test("long project descriptions use the space below their thumbnails", async t => {
+  const page = await article(t, "/projects");
+  const description = page.getByText(/^This is a study based on the paper/);
+  for (const [width, startsBesideImage] of [[1000, true], [782, false]]) {
+    await page.setViewportSize({ width, height: 649 });
+    const layout = await description.evaluate(async el => {
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const card = el.closest(".rounded-xl");
+      const media = card.querySelector("video, img").getBoundingClientRect();
+      const left = card.getBoundingClientRect().left + card.clientLeft + parseFloat(getComputedStyle(card).paddingLeft);
+      const text = document.createRange();
+      text.selectNodeContents(el);
+      const lines = [...text.getClientRects()].filter(rect => rect.width > 0);
+      return {
+        beside: lines[0].top < media.bottom && lines[0].left >= media.right - 1,
+        usesFullRow: lines.some(line => line.top >= media.bottom && Math.abs(line.left - left) <= 1),
+      };
+    });
+    assert.deepEqual(layout, { beside: startsBesideImage, usesFullRow: true }, `Description flow at ${width}px`);
   }
 });
 
