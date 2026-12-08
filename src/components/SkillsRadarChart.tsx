@@ -10,8 +10,8 @@ const RADIUS = 122;
 const LABEL_RADIUS = 142;
 const RINGS = [20, 40, 60, 80, 100];
 
-const COUNT = skills.aspects.length;
-const ANGLES = skills.aspects.map(
+const COUNT = skills.length;
+const ANGLES = skills.map(
   (_, i) => -Math.PI / 2 + (i * 2 * Math.PI) / COUNT
 );
 
@@ -30,10 +30,10 @@ function polygonPoints(radii: number[]) {
 }
 
 const DATA_POINTS = ANGLES.map((angle, i) =>
-  polarPoint(angle, (skills.percentages[i] / 100) * RADIUS)
+  polarPoint(angle, (skills[i].score / 100) * RADIUS)
 );
 const DATA_POLYGON = polygonPoints(
-  skills.percentages.map((p) => (p / 100) * RADIUS)
+  skills.map(({ score }) => (score / 100) * RADIUS)
 );
 const RING_POLYGONS = RINGS.map((pct) =>
   polygonPoints(ANGLES.map(() => (pct / 100) * RADIUS))
@@ -46,11 +46,11 @@ const LABELS = ANGLES.map((angle, i) => {
   const textAnchor: "start" | "middle" | "end" =
     Math.abs(cos) < 0.15 ? "middle" : cos > 0 ? "start" : "end";
   const dy = Math.abs(sin) < 0.15 ? "0.35em" : sin > 0 ? "0.7em" : "0em";
-  return { label: skills.aspects[i], x, y, textAnchor, dy };
+  return { label: skills[i].label, x, y, textAnchor, dy };
 });
 
-const ARIA_LABEL = `Skills radar chart: ${skills.aspects
-  .map((s, i) => `${s} ${skills.percentages[i]}%`)
+const ARIA_LABEL = `Skills radar chart: ${skills
+  .map(({ label, score }) => `${label} ${score}%`)
   .join(", ")}`;
 
 export default function SkillsRadarChart() {
@@ -79,7 +79,7 @@ export default function SkillsRadarChart() {
           {/* Radial axis spokes */}
           {SPOKE_ENDS.map((end, i) => (
             <line
-              key={skills.aspects[i]}
+              key={skills[i].label}
               x1={CX}
               y1={CY}
               x2={end.x}
@@ -108,7 +108,7 @@ export default function SkillsRadarChart() {
               const isActive = hovered === i;
               return (
                 <g
-                  key={skills.aspects[i]}
+                  key={skills[i].label}
                   onMouseEnter={() => setHovered(i)}
                   onMouseLeave={() => setHovered(null)}
                   className="cursor-pointer"
@@ -156,7 +156,7 @@ export default function SkillsRadarChart() {
               top: `${Math.max(8, ((DATA_POINTS[hovered].y - 12) / 360) * 100)}%`,
             }}
           >
-            {skills.aspects[hovered]}: {skills.percentages[hovered]}%
+            {skills[hovered].label}: {skills[hovered].score}%
           </div>
         )}
       </div>

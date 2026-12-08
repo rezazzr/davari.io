@@ -1,17 +1,16 @@
-import { siteConfig } from "@/data/site-config";
+import { siteConfig, socialUrls } from "@/data/site-config";
+import ExternalLink from "./ExternalLink";
 
 export default function Footer() {
   return (
     <footer className="border-t border-black/10 dark:border-white/10 px-6 py-4 text-center text-sm text-text-muted">
       &copy; {new Date().getFullYear()} {siteConfig.owner.name} &middot;{" "}
-      <a
-        href={`https://github.com/${siteConfig.social.github}`}
-        target="_blank"
-        rel="noopener noreferrer"
+      <ExternalLink
+        href={socialUrls.github}
         className="hover:text-primary"
       >
         GitHub
-      </a>
+      </ExternalLink>
     </footer>
   );
 }

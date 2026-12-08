@@ -1,6 +1,6 @@
 import { getAllPosts } from "@/lib/posts";
 import BlogCard from "@/components/BlogCard";
-import { REVEAL_ANIMATION_DELAY_INCREMENT_MS } from "@/lib/constants";
+import PageHeader from "@/components/PageHeader";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
@@ -14,19 +14,11 @@ export default function BlogPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-heading">Blog</h1>
+      <PageHeader title="Blog" />
 
       <div className="mt-8 space-y-6">
         {posts.map((post, i) => (
-          <BlogCard
-            key={post.slug}
-            slug={post.slug}
-            title={post.title}
-            date={post.date}
-            tags={post.tags}
-            excerpt={post.excerpt}
-            delay={i * REVEAL_ANIMATION_DELAY_INCREMENT_MS}
-          />
+          <BlogCard key={post.slug} post={post} delay={i * 80} />
         ))}
 
         {posts.length === 0 && (

@@ -1,6 +1,7 @@
 import { projects } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import PageHeader from "@/components/PageHeader";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
@@ -12,7 +13,7 @@ export const metadata = createPageMetadata({
 export default function ProjectsPage() {
   return (
     <div>
-      <h1 className="text-2xl font-bold text-heading">Selected Projects</h1>
+      <PageHeader title="Selected Projects" />
 
       <div className="mt-8 space-y-8">
         {projects.map((project, i) =>

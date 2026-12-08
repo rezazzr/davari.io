@@ -8,6 +8,8 @@ import MediaVisual from "./MediaVisual";
 import SurfaceCard from "./SurfaceCard";
 import CitationDisplay from "./CitationDisplay";
 import type { Publication } from "@/data/publications";
+import { siteAssets } from "@/lib/routes";
+import ActionLink from "./ActionLink";
 
 type OpenSection = "abstract" | "cite" | null;
 
@@ -27,7 +29,7 @@ export default function PublicationCard({ publication, priority = false }: Publi
       <div className="flex flex-col gap-6 @2xl:flex-row">
         <div className="shrink-0 @2xl:w-72">
           <MediaVisual
-            src={`/assets/img/${publication.visual}`}
+            src={siteAssets.image(publication.visual)}
             alt={publication.name}
             width={320}
             height={320}
@@ -60,15 +62,13 @@ export default function PublicationCard({ publication, priority = false }: Publi
             />
 
             {publication.paper && (
-              <a
+              <ActionLink
                 href={publication.paper}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1 rounded-md bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary transition-all hover:bg-primary/20 active:scale-95"
+                className="mt-2"
               >
                 <FaFilePdf size={14} />
                 Paper
-              </a>
+              </ActionLink>
             )}
 
             <CollapsibleButton

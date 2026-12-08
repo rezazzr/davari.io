@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { routes } from "@/lib/routes";
 
 interface MobileYearDropdownProps {
   years: number[];
@@ -10,7 +11,7 @@ export default function MobileYearDropdown({ years }: MobileYearDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleSelect = (year: number) => {
-    const element = document.getElementById(`year-${year}`);
+    const element = document.getElementById(routes.year(year));
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
       setIsOpen(false);

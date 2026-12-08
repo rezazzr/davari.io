@@ -6,14 +6,17 @@ interface RevealOnScrollProps {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  index?: number;
 }
 
 export default function RevealOnScroll({
   children,
   className = "",
-  delay = 0,
+  delay,
+  index = 0,
 }: RevealOnScrollProps) {
   const { ref, isVisible } = useRevealOnScroll();
+  const transitionDelay = delay ?? index * 80;
 
   return (
     <div
@@ -22,7 +25,7 @@ export default function RevealOnScroll({
       style={{
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? "translateY(0)" : "translateY(16px)",
-        transition: `opacity 0.5s ease-out ${delay}ms, transform 0.5s ease-out ${delay}ms`,
+        transition: `opacity 0.5s ease-out ${transitionDelay}ms, transform 0.5s ease-out ${transitionDelay}ms`,
       }}
     >
       {children}

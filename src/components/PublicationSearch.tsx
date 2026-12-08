@@ -1,36 +1,22 @@
 "use client";
 
-import { useState, useMemo, useEffect, useRef } from "react";
+import { useMemo, useState } from "react";
 import { FaSearch } from "react-icons/fa";
 import type { Publication } from "@/data/publications";
 import PublicationCard from "./PublicationCard";
 import RevealOnScroll from "./RevealOnScroll";
 import YearNavigation from "./YearNavigation";
 import MobileYearDropdown from "./MobileYearDropdown";
-import { REVEAL_ANIMATION_DELAY_INCREMENT_MS } from "@/lib/constants";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { citationYear } from "@/lib/bibtex";
+import { routes } from "@/lib/routes";
 
 interface PublicationSearchProps {
   publications: Publication[];
-  publicationsByYear: Record<number, Publication[]>;
-  sortedYears: number[];
-}
-
-function useDebouncedValue<T>(value: T, delay: number): T {
-  const [debounced, setDebounced] = useState(value);
-  const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-  useEffect(() => {
-    timerRef.current = setTimeout(() => setDebounced(value), delay);
-    return () => clearTimeout(timerRef.current);
-  }, [value, delay]);
-
-  return debounced;
 }
 
 export default function PublicationSearch({
   publications,
-  publicationsByYear,
-  sortedYears,
 }: PublicationSearchProps) {
   const [query, setQuery] = useState("");
   const debouncedQuery = useDebouncedValue(query, 250);
@@ -38,16 +24,22 @@ export default function PublicationSearch({
   const lowerQuery = debouncedQuery.toLowerCase().trim();
   const isSearching = lowerQuery.length > 0;
 
-  const globalIndexByName = useMemo(() => {
-    const map = new Map<string, number>();
-    let idx = 0;
-    for (const year of sortedYears) {
-      for (const pub of publicationsByYear[year]) {
-        map.set(pub.name, idx++);
-      }
+  const groups = useMemo(() => {
+    const byYear = new Map<number, Publication[]>();
+    for (const publication of publications) {
+      const year = citationYear(publication.cite);
+      const group = byYear.get(year);
+      if (group) group.push(publication);
+      else byYear.set(year, [publication]);
     }
-    return map;
-  }, [sortedYears, publicationsByYear]);
+    return [...byYear]
+      .sort(([left], [right]) => right - left)
+      .map(([year, entries]) => ({ year, entries }));
+  }, [publications]);
+  const sortedYears = groups.map(({ year }) => year);
+  const priorityPublications = new Set(
+    groups.flatMap(({ entries }) => entries.slice(0, 3)).slice(0, 3).map(({ name }) => name)
+  );
 
   const filteredPubs = useMemo(
     () =>
@@ -104,19 +96,19 @@ export default function PublicationSearch({
 
           <div className="mt-12 flex gap-8">
             <div className="flex-1 min-w-0 space-y-12 scroll-smooth">
-              {sortedYears.map((year) => (
-                <div key={year} id={`year-${year}`}>
+              {groups.map(({ year, entries }) => (
+                <div key={year} id={routes.year(year)}>
                   <div className="mb-8 flex items-center gap-4">
                     <h2 className="text-3xl font-bold text-primary">{year}</h2>
                     <div className="flex-1 h-px bg-linear-to-r from-current to-transparent opacity-30" />
                   </div>
 
                   <div className="space-y-6 pl-0 lg:pl-8">
-                    {publicationsByYear[year].map((pub, i) => (
-                      <RevealOnScroll key={pub.name} delay={i * REVEAL_ANIMATION_DELAY_INCREMENT_MS}>
+                    {entries.map((pub, index) => (
+                      <RevealOnScroll key={pub.name} index={index}>
                         <PublicationCard
                           publication={pub}
-                          priority={(globalIndexByName.get(pub.name) ?? Infinity) < 3}
+                          priority={priorityPublications.has(pub.name)}
                         />
                       </RevealOnScroll>
                     ))}

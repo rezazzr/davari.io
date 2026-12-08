@@ -14,11 +14,13 @@ export const siteConfig = {
 
   owner: {
     name: "Reza Davari",
-    job: '<span class="text-secondary dark:text-[#b8a3e0]">Senior Applied Scientist @</span> <a href="https://www.microsoft.com/en-us" target="_blank" class="text-primary dark:text-[#7fd47d]" style="text-decoration: none; font-weight: 500">Microsoft</a>',
-    jobShort:
-      '<span class="text-secondary dark:text-[#b8a3e0]">Sr. Applied Scientist @</span> <a href="https://www.microsoft.com/en-us" target="_blank" class="text-primary dark:text-[#7fd47d]" style="text-decoration: none; font-weight: 500">Microsoft</a>',
+    role: "Senior Applied Scientist",
+    shortRole: "Sr. Applied Scientist",
+    employer: {
+      name: "Microsoft",
+      url: "https://www.microsoft.com/en-us",
+    },
     bio: "AI enthusiast, currently focused on Agentic Systems, Multimodal Models, and Continual Learning. A watermelon connoisseur. Based in Redmond, WA.",
-    avatar: "/assets/img/reza_avatar.webp",
   },
 
   social: {
@@ -31,4 +33,12 @@ export const siteConfig = {
   analytics: {
     gaId: "G-3ME7D3DYYZ",
   },
+} as const;
+
+export const socialUrls = {
+  x: `https://x.com/${siteConfig.social.twitter}`,
+  twitter: `https://twitter.com/${siteConfig.social.twitter}`,
+  github: `https://github.com/${siteConfig.social.github}`,
+  linkedin: `https://linkedin.com/in/${siteConfig.social.linkedin}`,
+  googleScholar: `https://scholar.google.com/citations?user=${siteConfig.social.googleScholar}`,
 } as const;

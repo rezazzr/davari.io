@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { routes } from "@/lib/routes";
 
 interface YearNavigationProps {
   years: number[];
@@ -23,7 +24,7 @@ export default function YearNavigation({ years }: YearNavigationProps) {
     );
 
     for (const year of years) {
-      const element = document.getElementById(`year-${year}`);
+      const element = document.getElementById(routes.year(year));
       if (element) observer.observe(element);
     }
 
@@ -52,7 +53,7 @@ export default function YearNavigation({ years }: YearNavigationProps) {
         {years.map((year, i) => (
           <a
             key={year}
-            href={`#year-${year}`}
+            href={`#${routes.year(year)}`}
             onKeyDown={(e) => handleKeyDown(e, i)}
             className={`py-1.5 px-3 rounded-md text-sm transition-colors ${
               activeYear === year

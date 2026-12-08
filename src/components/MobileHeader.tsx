@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { FaFileDownload } from "react-icons/fa";
 import { siteConfig } from "@/data/site-config";
+import { siteAssets } from "@/lib/routes";
+import ActionLink from "./ActionLink";
+import JobTitle from "./JobTitle";
 import MobileNavMenu from "./MobileNavMenu";
 import ThemeToggle from "./ThemeToggle";
 
@@ -35,7 +38,7 @@ export default function MobileHeader() {
 
       {/* Avatar - Center Left */}
       <Image
-        src={siteConfig.owner.avatar}
+        src={siteAssets.avatar}
         alt={siteConfig.owner.name}
         width={40}
         height={40}
@@ -59,24 +62,22 @@ export default function MobileHeader() {
                   } as React.CSSProperties
                 : undefined
             }
-            dangerouslySetInnerHTML={{
-              __html: siteConfig.owner.jobShort,
-            }}
-          />
+          >
+            <JobTitle short />
+          </div>
         </div>
       </div>
 
       {/* Action Buttons - Right */}
       <div className="flex items-center gap-1 shrink-0">
-        <a
-          href="/assets/Reza_Davari_CV.pdf"
+        <ActionLink
+          href={siteAssets.resume}
           target="_blank"
-          rel="noopener noreferrer"
           className="flex items-center gap-1 rounded-lg bg-primary/10 px-2 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
         >
           <FaFileDownload size={12} />
           <span>CV</span>
-        </a>
+        </ActionLink>
         <ThemeToggle />
       </div>
     </header>

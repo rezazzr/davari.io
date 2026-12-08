@@ -1,13 +1,11 @@
-import type { TimelineItem } from "@/components/Timeline";
+import { organizations } from "./organizations";
+import type { TimelineItem } from "@/types/timeline";
 
 export const education: TimelineItem[] = [
   {
-    name: "Mila",
-    name2: "Concordia University",
-    link: "https://mila.quebec/en/",
-    link2: "https://www.concordia.ca/",
-    date: "Jan 2021 - May 2025",
-    descr: `<br> <ul>
+    organizations: [organizations.mila, organizations.concordia],
+    period: "Jan 2021 - May 2025",
+    description: `<br> <ul>
           <li>PhD of Computer Science: Continual Learning (GPA: 4.0)</li>
           <li>Supervisors: <a href="http://eugenium.github.io/" target="_blank">Dr. Eugene Belilovsky</a></li>
           <li>Scholarships:
@@ -18,14 +16,11 @@ export const education: TimelineItem[] = [
               </ul>
           </li>
         </ul>`,
-    logoFile: "mila.webp",
-    logoFile2: "concordia.webp",
   },
   {
-    name: "Concordia University",
-    link: "https://www.concordia.ca/",
-    date: "Sep 2017 - May 2020",
-    descr: `<br> <ul>
+    organizations: [organizations.concordia],
+    period: "Sep 2017 - May 2020",
+    description: `<br> <ul>
           <li>Master of Computer Science: Natural Language Processing (GPA: 3.95)</li>
           <li>Supervisors: <a href="https://users.encs.concordia.ca/~kosseim/" target="_blank">Dr. Leila Kosseim</a> and <a href="https://users.encs.concordia.ca/~bui/" target="_blank">Dr. Tien Bui</a> </li>
           <li>Scholarships:
@@ -36,20 +31,15 @@ export const education: TimelineItem[] = [
               </ul>
           </li>
         </ul>`,
-    logoFile: "concordia.webp",
   },
   {
-    name: "McGill University",
-    link: "https://www.mcgill.ca/",
-    date: "Sep 2013 - Dec 2016",
-    descr: `<br> <ul> <li>Bachelor of Science: Double Major in Mathematics and Computer Science</li> <li>Represented McGill University in Putnam Competition in both 2014 and 2015</li> </ul>`,
-    logoFile: "mcgill.webp",
+    organizations: [organizations.mcgill],
+    period: "Sep 2013 - Dec 2016",
+    description: `<br> <ul> <li>Bachelor of Science: Double Major in Mathematics and Computer Science</li> <li>Represented McGill University in Putnam Competition in both 2014 and 2015</li> </ul>`,
   },
   {
-    name: "Dawson College",
-    link: "https://www.dawsoncollege.qc.ca/",
-    date: "Sep 2011 - May 2013",
-    descr: `<br> <ul> <li>DEC in Pure and Applied Science</li> <li>Dawson Mathematics Competition: 1<sup>st</sup> place in 2012 and 2<sup>nd</sup> place in 2011 </li> </ul>`,
-    logoFile: "dawson.webp",
+    organizations: [organizations.dawson],
+    period: "Sep 2011 - May 2013",
+    description: `<br> <ul> <li>DEC in Pure and Applied Science</li> <li>Dawson Mathematics Competition: 1<sup>st</sup> place in 2012 and 2<sup>nd</sup> place in 2011 </li> </ul>`,
   },
 ];

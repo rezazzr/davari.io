@@ -1,6 +1,7 @@
 import { FaGithub, FaFileAlt } from "react-icons/fa";
-import Link from "next/link";
 import type { Project } from "@/data/projects";
+import { routes, siteAssets } from "@/lib/routes";
+import ActionLink from "./ActionLink";
 import MediaVisual from "./MediaVisual";
 import SurfaceCard from "./SurfaceCard";
 
@@ -14,7 +15,7 @@ export default function ProjectCard({ project, priority = false }: ProjectCardPr
     <SurfaceCard className="@container flow-root p-6 wrap-anywhere">
       <div className="flex flex-col gap-3 @xs:flex-row @xs:items-center @xs:gap-4 @xl:contents">
         <MediaVisual
-          src={`/assets/img/${project.visual}`}
+          src={siteAssets.image(project.visual)}
           alt={project.name}
           width={200}
           height={200}
@@ -32,23 +33,18 @@ export default function ProjectCard({ project, priority = false }: ProjectCardPr
 
       <div className="mt-4 flex flex-wrap gap-3">
         {project.github && (
-          <a
+          <ActionLink
             href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-md bg-black/5 dark:bg-white/5 px-3 py-1.5 text-sm font-medium transition-all hover:bg-black/10 dark:hover:bg-white/10 active:scale-95"
+            variant="secondary"
           >
             <FaGithub size={14} />
             GitHub
-          </a>
+          </ActionLink>
         )}
-        <Link
-          href={`/projects/${project.reportSlug}`}
-          className="inline-flex items-center gap-1 rounded-md bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary transition-all hover:bg-primary/20 active:scale-95"
-        >
+        <ActionLink href={routes.project(project.reportSlug)}>
           <FaFileAlt size={14} />
           Report
-        </Link>
+        </ActionLink>
       </div>
     </SurfaceCard>
   );
