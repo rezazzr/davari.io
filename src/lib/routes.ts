@@ -18,4 +18,6 @@ export const siteAssets = {
   portraitSocial: "/assets/img/reza_profile.png",
   resume: "/assets/Reza_Davari_CV.pdf",
   image: (name: string) => `/assets/img/${name}`,
+  teaching: (course: string, file: string) =>
+    `/assets/teaching/${course}/${file}`,
 } as const;

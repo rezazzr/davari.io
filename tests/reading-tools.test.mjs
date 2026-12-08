@@ -53,6 +53,30 @@ test("the home page gives About a full row and keeps the mobile reading order", 
   }
 });
 
+test("both teaching pages expose working local course files", async t => {
+  for (const [slug, expectedCount] of [["comp335", 13], ["comp5361", 12]]) {
+    const page = await article(t, `/teaching/${slug}`);
+    const hrefs = await page
+      .locator('a[href^="/assets/teaching/"]')
+      .evaluateAll(nodes => nodes.map(node => node.getAttribute("href")));
+    assert.equal(hrefs.length, expectedCount, `${slug} resource count`);
+
+    const responses = await page.evaluate(async paths => Promise.all(paths.map(async path => {
+      const response = await fetch(path, { method: "HEAD" });
+      return {
+        path,
+        status: response.status,
+        type: response.headers.get("content-type") || "",
+      };
+    })), hrefs);
+
+    for (const response of responses) {
+      assert.equal(response.status, 200, response.path);
+      assert.match(response.type, /^(application\/pdf|application\/zip)\b/, response.path);
+    }
+  }
+});
+
 test("project cards keep their descriptions and action links inside the card padding", async t => {
   const page = await article(t, "/projects");
   const cards = page.locator("main .rounded-xl");
