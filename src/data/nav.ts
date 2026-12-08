@@ -12,5 +12,4 @@ export const navItems: NavItem[] = [
   { label: "FAQ", path: routes.faq },
   { label: "Blog", path: routes.blog },
   { label: "Projects", path: routes.projects },
-  // { label: "Baby Fund", path: routes.baby },
 ];

@@ -22,7 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     routes.teaching,
     ...courses.map((course) => routes.course(course.slug)),
     routes.faq,
-    // "/baby",
   ].map((route) => ({
     url: `${siteConfig.url}${route}`,
     lastModified: new Date(),
