@@ -601,7 +601,16 @@ body {
   max-width: 100%;
   overflow-x: auto;
   margin-block: 1.25rem;
+  /* Shadows at an edge that hides more columns; the covers scroll with the table and hide them at either end. */
+  background:
+    linear-gradient(to right, var(--lecture-bg) 30%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--lecture-bg) 30%, transparent) right / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--lecture-scroll-shadow), transparent) left / 0.75rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--lecture-scroll-shadow), transparent) right / 0.75rem 100% no-repeat scroll;
 }
+.lecture-reader { --lecture-bg: var(--color-background); --lecture-scroll-shadow: rgb(0 0 0 / 18%); }
+.dark .lecture-reader { --lecture-scroll-shadow: rgb(0 0 0 / 55%); }
+.lecture-reader :is(.lecture-card, .lecture-solution) { --lecture-bg: var(--color-surface); }
 .lecture-reader .prose .lecture-table table {
   width: auto;
   min-width: min(100%, 18rem);
