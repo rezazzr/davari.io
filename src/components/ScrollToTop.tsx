@@ -1,17 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { FaArrowUp } from "react-icons/fa";
+import { useScrollPast } from "@/hooks/useScrollPast";
 
 export default function ScrollToTop() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const toggleVisibility = () => setIsVisible(window.scrollY > 300);
-
-    window.addEventListener("scroll", toggleVisibility, { passive: true });
-    return () => window.removeEventListener("scroll", toggleVisibility);
-  }, []);
+  const isVisible = useScrollPast(300);
 
   const scrollToTop = () => {
     window.scrollTo({

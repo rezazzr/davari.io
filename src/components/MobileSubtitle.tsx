@@ -1,24 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { siteConfig } from "@/data/site-config";
+import { useScrollPast } from "@/hooks/useScrollPast";
 
 export default function MobileSubtitle() {
-  const [isVisible, setIsVisible] = useState(true);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      // Hide when scrolled more than 20px
-      if (window.scrollY > 20) {
-        setIsVisible(false);
-      } else {
-        setIsVisible(true);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const isVisible = !useScrollPast(20);
 
   return (
     <div
