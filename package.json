@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint src tests",
     "typecheck": "tsc --noEmit",
-    "test:reading": "node --test tests/reading-tools.test.mjs"
+    "test:reading": "node --test tests/reading-tools.test.mjs",
+    "test:lectures": "node --test tests/lectures.test.mjs"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.19",

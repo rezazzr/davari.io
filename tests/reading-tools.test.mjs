@@ -53,13 +53,19 @@ test("the home page gives About a full row and keeps the mobile reading order", 
   }
 });
 
-test("both teaching pages expose working local course files", async t => {
-  for (const [slug, expectedCount] of [["comp335", 13], ["comp5361", 12]]) {
+test("teaching pages link only the published assignment files", async t => {
+  for (const [slug, expected] of [
+    ["comp335", []],
+    ["comp5361", [
+      "/assets/teaching/comp5361/assignments/Programming_Assignment1_Comp5361.zip",
+      "/assets/teaching/comp5361/assignments/Programming_Assignment2_Comp5361.pdf",
+    ]],
+  ]) {
     const page = await article(t, `/teaching/${slug}`);
     const hrefs = await page
       .locator('a[href^="/assets/teaching/"]')
       .evaluateAll(nodes => nodes.map(node => node.getAttribute("href")));
-    assert.equal(hrefs.length, expectedCount, `${slug} resource count`);
+    assert.deepEqual(hrefs, expected, `${slug} resources`);
 
     const responses = await page.evaluate(async paths => Promise.all(paths.map(async path => {
       const response = await fetch(path, { method: "HEAD" });
@@ -359,4 +365,103 @@ test("the blog fits a phone, reveals existing panels and opens the captioned nat
   const plain = await article(t, "/blog/attention-is-all-you-read", { javaScriptEnabled: false });
   assert.equal(await plain.locator("article figure > a").count(), 9);
   assert.equal(await plain.locator(".reading-tool").count(), 0);
+});
+
+test("course pages link every lecture page, and the slide decks are not published", async t => {
+  for (const [slug, count, slides] of [
+    ["comp335", 13, "/assets/teaching/comp335/comp335_tutorial1.pdf"],
+    ["comp5361", 10, "/assets/teaching/comp5361/Tutorial-2.pdf"],
+  ]) {
+    const page = await article(t, `/teaching/${slug}`);
+    const lectures = await page.locator(`main a[href^="/teaching/${slug}/lecture-"]`)
+      .evaluateAll(nodes => nodes.map(node => node.getAttribute("href")));
+    assert.deepEqual(lectures, Array.from({ length: count }, (_, i) => `/teaching/${slug}/lecture-${i + 1}`));
+    const statuses = await page.evaluate(paths => Promise.all(paths.map(async path => (await fetch(path)).status)), lectures);
+    assert.ok(statuses.every(status => status === 200), `${slug}: ${statuses}`);
+    assert.equal(await page.evaluate(async path => (await fetch(path, { method: "HEAD" })).status, slides), 404, slides);
+  }
+});
+
+test("scope boxes outline the marked lines of a code block", async t => {
+  const page = await article(t, "/teaching/comp5361/lecture-1", { viewport: { width: 1280, height: 900 } });
+  const blocks = page.locator("pre.lecture-code-marked");
+  assert.deepEqual(await blocks.evaluateAll(pres => pres.map(pre => pre.querySelectorAll(".lecture-code-mark").length)), [2, 1, 1]);
+  const { box, word } = await blocks.first().evaluate(pre => {
+    const walker = document.createTreeWalker(pre.querySelector("code"), NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode()) && !node.data.includes("print"));
+    const range = document.createRange();
+    range.setStart(node, node.data.indexOf("print"));
+    range.setEnd(node, node.data.indexOf("print") + 5);
+    return { box: pre.querySelector(".lecture-code-mark").getBoundingClientRect().toJSON(), word: range.getBoundingClientRect().toJSON() };
+  });
+  assert.ok(box.left < word.left && word.left - box.left < 12, `box starts at ${box.left}, the first print at ${word.left}`);
+  assert.ok(box.top <= word.top && box.bottom >= word.bottom, `box ${box.top}-${box.bottom}, line ${word.top}-${word.bottom}`);
+});
+
+test("a lecture links to its neighbours and course, and fits a phone", async t => {
+  const first = await article(t, "/teaching/comp335/lecture-1");
+  assert.equal(await first.locator('a[rel="prev"]').count(), 0);
+  assert.deepEqual(await first.locator('a[rel="next"]').evaluateAll(links => links.map(link => link.getAttribute("href"))),
+    ["/teaching/comp335/lecture-2", "/teaching/comp335/lecture-2"]);
+  assert.ok(await first.getByRole("link", { name: "All COMP-335 lectures" }).isVisible());
+  assert.equal(await first.locator('main a[href$=".pdf"]').count(), 0);
+  const last = await article(t, "/teaching/comp5361/lecture-10");
+  assert.equal(await last.locator('a[rel="next"]').count(), 0);
+  assert.equal(await last.locator('a[rel="prev"]').first().getAttribute("href"), "/teaching/comp5361/lecture-9");
+  for (const width of [320, 390]) {
+    await last.setViewportSize({ width, height: 844 });
+    assert.equal(await last.evaluate(() => document.documentElement.scrollWidth), width);
+  }
+});
+
+test("solutions open on request and reveal their steps one at a time", async t => {
+  const page = await article(t, "/teaching/comp335/lecture-1", { viewport: { width: 1280, height: 900 } });
+  const solution = page.locator("details.lecture-solution").filter({ has: page.locator("[data-steps]") }).first();
+  assert.equal(await solution.evaluate(details => details.open), false);
+  await solution.locator("summary").click();
+  const steps = solution.locator("[data-steps]");
+  const status = steps.getByRole("status");
+  const total = Number(await steps.getAttribute("data-steps"));
+  assert.ok(total > 1);
+  assert.equal(await status.textContent(), `Step 1 of ${total}`);
+  const visible = () => steps.locator("[data-step]").evaluateAll(nodes => nodes.filter(node => node.checkVisibility()).length);
+  const shown = await visible();
+  await steps.getByRole("button", { name: "Next step" }).click();
+  assert.equal(await status.textContent(), `Step 2 of ${total}`);
+  assert.ok(await visible() > shown);
+  await steps.getByRole("button", { name: "Show all" }).click();
+  assert.equal(await status.textContent(), `Step ${total} of ${total}`);
+  assert.ok(await steps.getByRole("button", { name: "Next step" }).isDisabled());
+  const back = steps.getByRole("button", { name: "Back" });
+  assert.ok(await back.evaluate(button => button === document.activeElement), "focus stays on the controls");
+  await back.click();
+  assert.equal(await status.textContent(), `Step ${total - 1} of ${total}`);
+});
+
+test("show all solutions opens every solution, step and answer, and hides them again", async t => {
+  const page = await article(t, "/teaching/comp335/lecture-2", { viewport: { width: 1280, height: 900 } });
+  const answer = page.locator("[data-answer]").first();
+  const body = answer.locator(".lecture-answer-body");
+  assert.ok(await body.isHidden());
+  await answer.getByRole("button", { name: "Show answer" }).click();
+  assert.ok(await body.isVisible());
+  await answer.getByRole("button", { name: "Hide answer" }).click();
+  assert.ok(await body.isHidden());
+
+  const lecture = await article(t, "/teaching/comp335/lecture-1", { viewport: { width: 1280, height: 900 } });
+  const toggle = lecture.getByRole("button", { name: "Show all solutions" });
+  await toggle.click();
+  assert.ok(await lecture.locator("details.lecture-solution").evaluateAll(all => all.every(details => details.open)));
+  assert.equal(await lecture.locator(".lecture-pending").count(), 0);
+  await lecture.getByRole("button", { name: "Hide all solutions" }).click();
+  assert.ok(await lecture.locator("details.lecture-solution").evaluateAll(all => all.every(details => !details.open)));
+});
+
+test("without JavaScript every step stays in the page and the step controls stay hidden", async t => {
+  const page = await article(t, "/teaching/comp335/lecture-1", { javaScriptEnabled: false });
+  assert.ok(await page.locator("[data-step]").count() > 5);
+  assert.equal(await page.locator(".lecture-pending").count(), 0);
+  assert.ok(await page.locator("[data-step-controls]").evaluateAll(all => all.every(controls => controls.hidden)));
+  assert.equal(await page.getByRole("button", { name: "Show all solutions" }).count(), 0);
 });
