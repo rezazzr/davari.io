@@ -15,9 +15,9 @@ export default function SurfaceCard({
   return (
     <div
       className={cx(
-        "rounded-xl border border-black/5 bg-surface shadow-sm dark:border-white/5",
+        "rounded-xl border border-black/5 bg-surface dark:border-white/5",
         interactive &&
-          "transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-lg dark:hover:border-primary/35 dark:hover:shadow-black/30",
+          "shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-lg dark:hover:border-primary/35 dark:hover:shadow-black/30",
         className
       )}
     >
