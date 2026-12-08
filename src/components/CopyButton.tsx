@@ -2,6 +2,8 @@
 
 import { useState, useCallback, useRef, useEffect } from "react";
 import { FaRegCopy, FaCheck } from "react-icons/fa";
+import { cx } from "@/lib/class-names";
+import { controlBase, controlVariants } from "./control-styles";
 
 interface CopyButtonProps {
   /** the text copied to the clipboard */
@@ -12,12 +14,6 @@ interface CopyButtonProps {
   variant?: "primary" | "subtle";
   className?: string;
 }
-
-const variantClasses = {
-  primary:
-    "gap-1.5 bg-primary/10 px-3 py-1.5 text-sm text-primary hover:bg-primary/20",
-  subtle: "gap-1 px-2 py-1 text-xs text-text-muted hover:text-text",
-} as const;
 
 export default function CopyButton({
   value,
@@ -58,7 +54,11 @@ export default function CopyButton({
       type="button"
       onClick={handleCopy}
       aria-label={copied ? "Copied to clipboard" : `Copy ${label ?? value}`}
-      className={`inline-flex shrink-0 items-center rounded-md font-medium transition-all active:scale-95 ${variantClasses[variant]} ${className}`}
+      className={cx(
+        controlBase,
+        controlVariants[variant],
+        className
+      )}
     >
       {copied ? (
         <FaCheck

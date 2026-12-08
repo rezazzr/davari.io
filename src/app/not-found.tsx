@@ -1,4 +1,5 @@
-import Link from "next/link";
+import ActionLink from "@/components/ActionLink";
+import { routes } from "@/lib/routes";
 
 export default function NotFound() {
   return (
@@ -8,12 +9,13 @@ export default function NotFound() {
       <p className="mt-2 text-sm text-text-muted">
         The page you&apos;re looking for doesn&apos;t exist or has been moved.
       </p>
-      <Link
-        href="/"
-        className="mt-8 rounded-lg bg-primary px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary/90"
+      <ActionLink
+        href={routes.home}
+        variant="solid"
+        className="mt-8 rounded-lg px-6 py-2.5"
       >
         Back to Home
-      </Link>
+      </ActionLink>
     </div>
   );
 }

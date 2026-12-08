@@ -107,8 +107,10 @@ export class ParticleNetwork {
       }
       this.initialize();
     };
-    image.onerror = () => {
-      if (!this.destroyed) this.initialize();
+    image.onerror = (event) => {
+      if (this.destroyed) return;
+      console.warn(`Unable to sample ${this.imageSrc}`, event);
+      this.initialize();
     };
     image.src = this.imageSrc;
   }

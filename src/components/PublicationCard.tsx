@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { FaFilePdf, FaTrophy } from "react-icons/fa";
-import CollapsibleButton from "./CollapsibleSection";
+import CollapsibleButton from "./CollapsibleButton";
 import CopyButton from "./CopyButton";
 import MediaVisual from "./MediaVisual";
 import SurfaceCard from "./SurfaceCard";

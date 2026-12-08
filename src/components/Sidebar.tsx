@@ -34,7 +34,7 @@ export default function Sidebar() {
       <ActionLink
         href={siteAssets.resume}
         target="_blank"
-        className="flex items-center justify-center gap-2 rounded-lg bg-primary/10 px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/20"
+        className="flex rounded-lg px-4 py-2"
       >
         <FaFileDownload size={14} />
         Download CV

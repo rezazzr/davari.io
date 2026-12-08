@@ -24,26 +24,17 @@ function LazyVideo({
 }: MediaVisualProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [shouldLoad, setShouldLoad] = useState(priority);
+  const [isInView, setIsInView] = useState(priority);
   const poster = src.replace(/\.mp4$/, "-poster.webp");
 
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldLoad(true);
-          if (!prefersReducedMotion) {
-            el.play().catch(() => {});
-          }
-        } else {
-          el.pause();
-        }
+        setIsInView(entry.isIntersecting);
+        if (entry.isIntersecting) setShouldLoad(true);
       },
       { rootMargin: "200px 0px" }
     );
@@ -54,11 +45,21 @@ function LazyVideo({
 
   useEffect(() => {
     const el = videoRef.current;
-    if (!el || !shouldLoad) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    el.load();
-    el.play().catch(() => {});
-  }, [shouldLoad]);
+    if (!el) return;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (!isInView || !shouldLoad || prefersReducedMotion) {
+      el.pause();
+      return;
+    }
+
+    if (el.readyState === 0) el.load();
+    el.play().catch((error: unknown) => {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      console.warn(`Unable to play ${src}`, error);
+    });
+  }, [isInView, shouldLoad, src]);
 
   return (
     <video

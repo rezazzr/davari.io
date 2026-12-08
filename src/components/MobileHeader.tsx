@@ -73,7 +73,7 @@ export default function MobileHeader() {
         <ActionLink
           href={siteAssets.resume}
           target="_blank"
-          className="flex items-center gap-1 rounded-lg bg-primary/10 px-2 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
+          className="rounded-lg px-2 py-2 text-xs"
         >
           <FaFileDownload size={12} />
           <span>CV</span>

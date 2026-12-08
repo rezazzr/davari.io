@@ -1,20 +1,13 @@
 import Link from "next/link";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { cx } from "@/lib/class-names";
-
-const variants = {
-  primary:
-    "bg-primary/10 text-primary hover:bg-primary/20 dark:hover:bg-primary/20",
-  secondary:
-    "bg-black/5 text-text hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10",
-  solid: "bg-primary text-white hover:bg-primary/90",
-} as const;
+import { controlBase, controlVariants } from "./control-styles";
 
 interface ActionLinkProps
   extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> {
   href: string;
   children: ReactNode;
-  variant?: keyof typeof variants;
+  variant?: "primary" | "secondary" | "solid";
 }
 
 export default function ActionLink({
@@ -25,25 +18,29 @@ export default function ActionLink({
   ...props
 }: ActionLinkProps) {
   const classes = cx(
-    "inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-all active:scale-95",
-    variants[variant],
+    controlBase,
+    "justify-center",
+    controlVariants[variant],
     className
   );
   const external = /^https?:\/\//.test(href);
-  const targetProps = external
-    ? { target: "_blank", rel: "noopener noreferrer" }
-    : {};
+  const opensNewTab = external || props.target === "_blank";
+  const target = opensNewTab ? "_blank" : props.target;
+  const rel = opensNewTab
+    ? ["noopener", "noreferrer", props.rel].filter(Boolean).join(" ")
+    : props.rel;
+  const anchorProps = { ...props, target, rel };
 
-  if (external) {
+  if (external || opensNewTab || href.startsWith("#")) {
     return (
-      <a {...props} {...targetProps} href={href} className={classes}>
+      <a {...anchorProps} href={href} className={classes}>
         {children}
       </a>
     );
   }
 
   return (
-    <Link {...props} href={href} className={classes}>
+    <Link {...anchorProps} href={href} className={classes}>
       {children}
     </Link>
   );
