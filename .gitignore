@@ -31,6 +31,11 @@ next-env.d.ts
 # Debug
 npm-debug.log*
 
+# Lecture tools (generated extractions, previews and the Python environment)
+tools/lectures/build/
+tools/lectures/.venv/
+__pycache__/
+
 # LaTeX intermediate files (keep .pdf)
 *.aux
 *.log

@@ -1,0 +1,43 @@
+# Each course lists its slide decks in lecture order. Lecture N becomes the page
+# /teaching/<course>/lecture-N. Paths are relative to the repository root.
+
+[paths]
+content = "src/content/lectures"
+figures = "public/assets/img/lectures"
+build = "tools/lectures/build"
+
+[[courses]]
+slug = "comp335"
+source = "docs/source-slides/comp335"
+decks = [
+  "comp335_tutorial1.pdf",
+  "comp335_tutorial2.pdf",
+  "comp335_tutorial3.pdf",
+  "comp335_tutorial4.pdf",
+  "comp335_tutorial5.pdf",
+  "comp335_tutorial6.pdf",
+  "comp335_tutorial7.pdf",
+  "comp335_tutorial8.pdf",
+  "comp335_tutorial9.pdf",
+  "comp335_tutorial10.pdf",
+  "comp335_tutorial11.pdf",
+  "comp335_tutorial12.pdf",
+  "comp335_tutorial13.pdf",
+]
+
+[[courses]]
+slug = "comp5361"
+source = "docs/source-slides/comp5361"
+code_language = "python"
+decks = [
+  "Intro_to_python.pdf",
+  "Tutorial-2.pdf",
+  "Tutorial-3.pdf",
+  "Tutorial-4.pdf",
+  "Tutorial-5.pdf",
+  "Tutorial-6.pdf",
+  "Tutorial-7.pdf",
+  "Tutorial-8.pdf",
+  "Tutorial-9.pdf",
+  "Tutorial-10.pdf",
+]
