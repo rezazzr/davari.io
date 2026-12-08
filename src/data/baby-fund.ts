@@ -46,15 +46,6 @@ export const babyFund = {
    */
   paymentsArePlaceholder: false,
 
-  /** short copy for the highlighted card on the home page */
-  homeNews: {
-    badge: "Life Update",
-    title: "We're expecting a little one! 🍼",
-    blurb:
-      "Due at the end of August. We skipped the registry, so here's the story, a few grayscale baby pics, and some easy ways to help if you'd like to.",
-    ctaLabel: "Read our news",
-  },
-
   hero: {
     eyebrow: "A little bit of news",
     title: "We're having a baby! 🍼",

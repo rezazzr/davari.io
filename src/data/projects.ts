@@ -5,6 +5,11 @@ export interface Project {
   reportSlug: string;
   visual: string;
   round?: boolean;
+  invitation?: {
+    href: string;
+    image: string;
+    label: string;
+  };
 }
 
 export const projects: Project[] = [
@@ -50,6 +55,12 @@ export const projects: Project[] = [
     reportSlug: "neural-turing-machines",
     github: "https://github.com/rezazzr/neural-turing-machines",
     visual: "ntm.webp",
+    invitation: {
+      href: "#figure-4",
+      image:
+        "/assets/img/reports/neural-turing-machines/figure-04.webp",
+      label: "Inspect the copy task",
+    },
   },
   {
     name: "Function Approximation in Reinforcement Learning",
@@ -66,3 +77,7 @@ export const projects: Project[] = [
     visual: "road_crossing.mp4",
   },
 ];
+
+export function getProjectByReportSlug(slug: string) {
+  return projects.find((project) => project.reportSlug === slug);
+}

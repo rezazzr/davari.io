@@ -5,7 +5,7 @@ import { siteConfig } from "@/data/site-config";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import CopyButton from "@/components/CopyButton";
 import GalleryImage from "@/components/GalleryImage";
-import { REVEAL_ANIMATION_DELAY_INCREMENT_MS } from "@/lib/constants";
+import RevealList from "@/components/RevealList";
 
 export const metadata: Metadata = {
   title: "Baby Fund",
@@ -114,12 +114,9 @@ export default function BabyFundPage() {
               <p className="mt-1 text-sm text-text-muted">{gallery.intro}</p>
             </RevealOnScroll>
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {gallery.photos.map((photo, i) => (
-                <RevealOnScroll
-                  key={i}
-                  delay={i * REVEAL_ANIMATION_DELAY_INCREMENT_MS}
-                >
-                  <figure>
+              <RevealList>
+                {gallery.photos.map((photo) => (
+                  <figure key={photo.src ?? photo.alt}>
                     <div className="relative aspect-4/3 overflow-hidden rounded-xl border border-black/5 dark:border-white/5">
                       {photo.src ? (
                         <GalleryImage
@@ -144,8 +141,8 @@ export default function BabyFundPage() {
                       </figcaption>
                     )}
                   </figure>
-                </RevealOnScroll>
-              ))}
+                ))}
+              </RevealList>
             </div>
           </section>
 
@@ -182,12 +179,12 @@ export default function BabyFundPage() {
             )}
 
             <div className="mt-4 grid grid-cols-1 gap-4">
-              {paymentMethods.map((method, i) => (
-                <RevealOnScroll
-                  key={method.label}
-                  delay={i * REVEAL_ANIMATION_DELAY_INCREMENT_MS}
-                >
-                  <div className="h-full rounded-xl border border-black/5 dark:border-white/5 bg-surface p-6">
+              <RevealList>
+                {paymentMethods.map((method) => (
+                  <div
+                    key={method.label}
+                    className="h-full rounded-xl border border-black/5 bg-surface p-6 dark:border-white/5"
+                  >
                     <div className="flex items-center gap-3">
                       <Image
                         src={method.flagSrc}
@@ -214,8 +211,8 @@ export default function BabyFundPage() {
                       </p>
                     )}
                   </div>
-                </RevealOnScroll>
-              ))}
+                ))}
+              </RevealList>
             </div>
           </section>
 
@@ -233,7 +230,7 @@ export default function BabyFundPage() {
               {waysToHelp.items.map((item, i) => (
                 <RevealOnScroll
                   key={i}
-                  delay={i * REVEAL_ANIMATION_DELAY_INCREMENT_MS}
+                  index={i}
                 >
                   <li className="flex gap-3">
                     <span className="text-xl" aria-hidden>

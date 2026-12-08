@@ -18,7 +18,7 @@ const personSchema = {
   },
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "Concordia University" },
-    { "@type": "ResearchOrganization", name: "Mila - Quebec AI Institute" },
+    { "@type": "ResearchOrganization", name: "Mila" },
   ],
   sameAs: [
     socialUrls.twitter,

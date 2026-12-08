@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { FaSearch } from "react-icons/fa";
 import type { Publication } from "@/data/publications";
 import PublicationCard from "./PublicationCard";
-import RevealOnScroll from "./RevealOnScroll";
+import RevealList from "./RevealList";
 import YearNavigation from "./YearNavigation";
 import MobileYearDropdown from "./MobileYearDropdown";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
@@ -104,14 +104,15 @@ export default function PublicationSearch({
                   </div>
 
                   <div className="space-y-6 pl-0 lg:pl-8">
-                    {entries.map((pub, index) => (
-                      <RevealOnScroll key={pub.name} index={index}>
+                  <RevealList>
+                    {entries.map((pub) => (
                         <PublicationCard
+                          key={pub.name}
                           publication={pub}
                           priority={priorityPublications.has(pub.name)}
                         />
-                      </RevealOnScroll>
                     ))}
+                  </RevealList>
                   </div>
                 </div>
               ))}

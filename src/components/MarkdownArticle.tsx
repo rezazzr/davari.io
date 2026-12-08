@@ -42,7 +42,7 @@ function TableOfContents({ items, responsive }: { items: TocItem[]; responsive: 
 interface MarkdownArticleProps {
   title: string;
   contentHtml: string;
-  children: ReactNode;
+  children?: ReactNode;
   lead?: string;
   invitation?: ReactNode;
 }

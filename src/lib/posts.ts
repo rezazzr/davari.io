@@ -1,9 +1,6 @@
-import fs from "fs";
-import path from "path";
-import matter from "gray-matter";
+import { cache } from "react";
 import { renderMarkdown } from "./markdown";
-
-const postsDirectory = path.join(process.cwd(), "src/content/posts");
+import { MarkdownRepository } from "./markdown-repository";
 
 export interface PostMeta {
   slug: string;
@@ -13,54 +10,31 @@ export interface PostMeta {
   tags: string[];
 }
 
+const posts = new MarkdownRepository("posts", [".mdx", ".md"]);
+
+function readMeta(slug: string): PostMeta {
+  const { data } = posts.read(slug);
+  const title = typeof data.title === "string" ? data.title : slug;
+  const date = typeof data.date === "string" ? data.date : "";
+  const excerpt = typeof data.excerpt === "string" ? data.excerpt : "";
+  const tags = Array.isArray(data.tags)
+    ? data.tags.filter((tag): tag is string => typeof tag === "string")
+    : [];
+
+  if (!date) throw new Error(`Post "${slug}" is missing a date`);
+  return { slug, title, date, excerpt, tags };
+}
+
 export function getAllPosts(): PostMeta[] {
-  if (!fs.existsSync(postsDirectory)) return [];
-
-  const fileNames = fs.readdirSync(postsDirectory);
-  const posts = fileNames
-    .filter((name) => name.endsWith(".mdx") || name.endsWith(".md"))
-    .map((fileName) => {
-      const slug = fileName.replace(/\.(mdx|md)$/, "");
-      const fullPath = path.join(postsDirectory, fileName);
-      const fileContents = fs.readFileSync(fullPath, "utf8");
-      const { data } = matter(fileContents);
-
-      return {
-        slug,
-        title: data.title || slug,
-        date: data.date || "",
-        excerpt: data.excerpt || "",
-        tags: data.tags || [],
-      };
-    });
-
-  return posts.sort(
+  return posts.listSlugs().map(readMeta).sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 }
 
-export async function getPostBySlug(slug: string) {
-  const extensions = [".mdx", ".md"];
-  let fullPath = "";
-  for (const ext of extensions) {
-    const candidate = path.join(postsDirectory, `${slug}${ext}`);
-    if (fs.existsSync(candidate)) {
-      fullPath = candidate;
-      break;
-    }
-  }
-
-  const fileContents = fs.readFileSync(fullPath, "utf8");
-  const { data, content } = matter(fileContents);
-
+export const getPostBySlug = cache(async (slug: string) => {
+  const { content } = posts.read(slug);
   return {
-    meta: {
-      slug,
-      title: data.title || slug,
-      date: data.date || "",
-      excerpt: data.excerpt || "",
-      tags: data.tags || [],
-    } as PostMeta,
+    meta: readMeta(slug),
     contentHtml: await renderMarkdown(content),
   };
-}
+});

@@ -1,6 +1,7 @@
 import { getAllPosts } from "@/lib/posts";
 import BlogCard from "@/components/BlogCard";
 import PageHeader from "@/components/PageHeader";
+import RevealList from "@/components/RevealList";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
@@ -17,9 +18,11 @@ export default function BlogPage() {
       <PageHeader title="Blog" />
 
       <div className="mt-8 space-y-6">
-        {posts.map((post, i) => (
-          <BlogCard key={post.slug} post={post} delay={i * 80} />
-        ))}
+        <RevealList>
+          {posts.map((post) => (
+            <BlogCard key={post.slug} post={post} />
+          ))}
+        </RevealList>
 
         {posts.length === 0 && (
           <p className="text-text-muted">No posts yet.</p>
