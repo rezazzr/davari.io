@@ -18,11 +18,15 @@ src/
 ├── components/       # Reusable React components
 ├── content/posts/    # MDX blog posts
 ├── content/reports/  # Markdown project reports
+├── content/lectures/ # Markdown lecture pages, one folder per course
 ├── data/             # Typed, shared content
 └── lib/              # Content repositories, rendering, metadata and shared utilities
 public/
 ├── assets/img/       # Images and media
+├── assets/teaching/  # Course assignment files
 └── CNAME            # Custom domain
+docs/source-slides/   # Original tutorial slides (PDF), kept out of the site
+tools/lectures/       # Python tools that turn the slides into lecture pages
 ```
 
 ## Getting Started
@@ -103,6 +107,37 @@ To run the reading regression tests, build and serve the export as above, then
 run `npx playwright-core install chromium` and `npm run test:reading`. If Chromium
 is already installed, set `CHROMIUM_PATH` to its executable instead. A different
 local preview origin can be selected with `READING_BASE_URL`.
+
+## Teaching lectures
+
+Each tutorial deck in [`docs/source-slides/`](./docs/source-slides/) has an interactive
+lecture page at `/teaching/<course>/lecture-<n>`, written in
+[`src/content/lectures/`](./src/content/lectures/). Like the report PDFs, the decks are
+source material kept outside the published site, and no page links to them. Lecture
+titles and summaries live in [`src/data/courses.ts`](./src/data/courses.ts), and each
+course page lists its lectures.
+
+A lecture page keeps the wording, mathematics and figures of its slides, without the
+theme and the presenter's name. Typos and clear mistakes in the slides are corrected, and
+each page lists the words it changed in its front matter, so the fidelity check can still
+compare it with its deck. Problems appear as cards, and each solution stays
+collapsed until the reader opens it. Where the slides revealed an answer one line at a
+time, the page does too, with Back, Next step and Show all controls. REPL sessions replay
+one line at a time, and inline answers wait behind a button. "Show all solutions" opens
+everything at once, for revision. Captioned figures open in the zoomable viewer.
+Previous and next links connect the lectures, and the breadcrumb returns to the course.
+Without JavaScript, and in print, every step and answer is visible.
+
+The pages are generated from the PDFs by the Python tools in
+[`tools/lectures/`](./tools/lectures/README.md), which also document the lecture Markdown
+directives and the curation workflow:
+
+```bash
+uv run --project tools/lectures lectures draft comp335/lecture-2      # PDF to Markdown and figures
+uv run --project tools/lectures lectures preview comp335/2 --overlays # slide images for review
+uv run --project tools/lectures lectures check                        # word by word fidelity check
+npm run test:lectures                                                 # math, directives and figures
+```
 
 ## Mobile Optimizations
 
